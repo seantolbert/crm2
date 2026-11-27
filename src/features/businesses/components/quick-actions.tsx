@@ -3,15 +3,8 @@ import { Globe, Navigation, PenLine, Phone, type LucideIcon } from "lucide-react
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Stage } from "@/config/domain";
 import { VisitLogger } from "@/features/interactions/components/visit-logger";
+import { directionsUrl } from "@/lib/maps/geo";
 import { cn } from "@/lib/utils/cn";
-
-export function directionsUrl(b: { latitude: number | null; longitude: number | null; address: string | null; city: string | null; state: string | null; googlePlaceId: string | null }): string | null {
-  const dest = b.latitude != null && b.longitude != null ? `${b.latitude},${b.longitude}` : [b.address, b.city, b.state].filter(Boolean).join(", ");
-  if (!dest) return null;
-  const params = new URLSearchParams({ api: "1", destination: dest });
-  if (b.googlePlaceId) params.set("destination_place_id", b.googlePlaceId);
-  return `https://www.google.com/maps/dir/?${params}`;
-}
 
 function Tile({ href, icon: Icon, label, external }: { href: string | null; icon: LucideIcon; label: string; external?: boolean }) {
   const cls = "flex h-16 flex-col items-center justify-center gap-[5px] rounded-lg border border-border bg-card text-label font-medium";
@@ -38,10 +31,12 @@ export function QuickActions({
   business,
   stage,
   tz,
+  travelMode,
 }: {
   business: { id: string; name: string; phone: string | null; website: string | null; latitude: number | null; longitude: number | null; address: string | null; city: string | null; state: string | null; googlePlaceId: string | null };
   stage: Stage;
   tz: string;
+  travelMode: "walking" | "driving";
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -60,7 +55,7 @@ export function QuickActions({
       <div className="grid grid-cols-4 gap-2">
         <Tile href={business.phone ? `tel:${business.phone.replace(/[^\d+]/g, "")}` : null} icon={Phone} label="Call" />
         <Tile href={business.website} icon={Globe} label="Website" external />
-        <Tile href={directionsUrl(business)} icon={Navigation} label="Directions" external />
+        <Tile href={directionsUrl({ lat: business.latitude, lng: business.longitude, placeId: business.googlePlaceId, address: [business.address, business.city, business.state].filter(Boolean).join(", ") || null, name: business.name }, travelMode)} icon={Navigation} label="Directions" external />
         <button
           type="button"
           onClick={() => setOpen(true)}

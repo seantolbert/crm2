@@ -1,8 +1,9 @@
 import "server-only";
 import { cache } from "react";
-import type { AssessmentStatus, Priority, Stage } from "@/config/domain";
+import type { AssessmentStatus, InteractionType, Priority, Stage } from "@/config/domain";
 import { getActivity, toTaskItem, type ActivityItem, type TaskItem } from "@/features/dashboard/queries";
 import { createClient } from "@/lib/supabase/server";
+import type { DirectoryRow } from "./directory";
 
 export type WebsiteIssue = { text: string; severity: "critical" | "warning" | "info" };
 
@@ -137,3 +138,43 @@ export const getBusinessProfile = cache(async (id: string): Promise<BusinessProf
     activity,
   };
 });
+
+/** Above this the directory would need server-side paging; until then, filter and sort on the device. */
+export const DIRECTORY_LIMIT = 3000;
+
+/** Prospect directory (1f): every business that isn't already a client, lean columns only. */
+export async function getDirectory(): Promise<{ rows: DirectoryRow[]; truncated: boolean }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("business_list")
+    .select(
+      "id, name, industry, address, city, website, latitude, longitude, website_score, website_assessment_status, priority, stage, visited_at, last_interaction_type, last_interaction_at, next_task_title, next_task_due_at, created_at",
+    )
+    .neq("status", "active_client")
+    .order("name")
+    .limit(DIRECTORY_LIMIT + 1);
+  if (error) throw error;
+  const rows = (data ?? []).slice(0, DIRECTORY_LIMIT).map(
+    (r): DirectoryRow => ({
+      id: r.id!,
+      name: r.name!,
+      industry: r.industry,
+      address: r.address,
+      city: r.city,
+      website: r.website,
+      lat: r.latitude,
+      lng: r.longitude,
+      score: r.website_score,
+      assessment: r.website_assessment_status as AssessmentStatus,
+      priority: (r.priority as Priority | null) ?? null,
+      stage: (r.stage as Stage | null) ?? "prospect",
+      visitedAt: r.visited_at,
+      lastType: (r.last_interaction_type as InteractionType | null) ?? null,
+      lastAt: r.last_interaction_at,
+      nextTitle: r.next_task_title,
+      nextDue: r.next_task_due_at,
+      createdAt: r.created_at!,
+    }),
+  );
+  return { rows, truncated: (data?.length ?? 0) > DIRECTORY_LIMIT };
+}

@@ -69,7 +69,7 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
           </div>
         </header>
 
-        <QuickActions business={b} stage={b.stage} tz={tz} />
+        <QuickActions business={b} stage={b.stage} tz={tz} travelMode={settings.travelMode} />
 
         {b.nextTask ? <TaskRow task={b.nextTask} tz={tz} href={`/tasks?edit=${b.nextTask.id}`} /> : null}
 
