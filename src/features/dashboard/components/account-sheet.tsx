@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight, LogOut, Upload } from "lucide-react";
+import { CalendarPlus, ChevronRight, LogOut, Search, Upload } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { SECONDARY_NAV } from "@/components/layout/nav-items";
@@ -12,6 +12,8 @@ export function AccountButton({ name }: { name: string | null }) {
   const [open, setOpen] = useState(false);
   const rows = [
     ...SECONDARY_NAV.filter((n) => n.key !== "settings"),
+    { key: "plan", href: "/plan", label: "Plan tomorrow", icon: CalendarPlus },
+    { key: "find", href: "/find", label: "Find businesses", icon: Search },
     { key: "import", href: "/prospects/import", label: "Import CSV", icon: Upload },
     ...SECONDARY_NAV.filter((n) => n.key === "settings"),
   ];

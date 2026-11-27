@@ -11,11 +11,14 @@ import { dbError, fail, fromZod, ok, uuid, type ActionResult } from "@/lib/valid
 /** Map sheet "Add to Route": appends to today's open route, creating it if needed. Idempotent per business. */
 export async function addRouteStop(
   businessId: string,
+  routeDate?: string,
 ): Promise<ActionResult<{ routeId: string; stopId: string; stopOrder: number; alreadyOnRoute: boolean }>> {
   const id = uuid.safeParse(businessId);
   if (!id.success) return fromZod(id.error);
+  const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().safeParse(routeDate);
+  if (!date.success) return fromZod(date.error);
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("add_route_stop", { p_business_id: id.data });
+  const { data, error } = await supabase.rpc("add_route_stop", { p_business_id: id.data, p_route_date: date.data });
   if (error) return dbError(error);
   const r = (data ?? {}) as Record<string, unknown>;
   revalidatePath("/", "layout");

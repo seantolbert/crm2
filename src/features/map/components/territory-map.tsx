@@ -12,7 +12,10 @@ import { Chip, ToggleChip } from "@/components/ui/chip";
 import { Sheet } from "@/components/ui/sheet";
 import { PRIORITY_LABEL, STAGE_HEX, STAGE_META, STAGES, type Stage } from "@/config/domain";
 import { lastTouch, topIndustries, type DirectoryRow } from "@/features/businesses/directory";
+import { ProductChip } from "@/components/shared/product-chip";
+import { productLabel, type Product } from "@/features/products/types";
 import { addRouteStop, removeRouteStop } from "@/features/routes/actions";
+import { dayFromToday } from "@/features/tasks/logic";
 import { useLocation } from "@/lib/hooks/use-location";
 import { directionsUrl, haversine, type LatLng } from "@/lib/maps/geo";
 import { cn } from "@/lib/utils/cn";
@@ -64,6 +67,7 @@ export function TerritoryMap({
   travelMode,
   tz,
   initialSelected,
+  products,
 }: {
   apiKey: string;
   mapId: string;
@@ -72,6 +76,7 @@ export function TerritoryMap({
   travelMode: "walking" | "driving";
   tz: string;
   initialSelected: string | null;
+  products: Product[];
 }) {
   const located = useMemo(() => rows.filter((r) => r.lat != null && r.lng != null), [rows]);
   const byId = useMemo(() => new globalThis.Map(rows.map((r) => [r.id, r])), [rows]);
@@ -325,6 +330,7 @@ export function TerritoryMap({
               nextStop={(route?.stops.length ?? 0) + 1}
               travelMode={travelMode}
               tz={tz}
+              product={products.find((p) => p.id === selected.productId) ?? null}
               onClose={() => select(null)}
             />
           ) : (
@@ -355,7 +361,7 @@ export function TerritoryMap({
         <div className="flex flex-col gap-5 px-5 pt-3" style={{ paddingBottom: "calc(var(--safe-bottom) + 20px)" }}>
           <div className="flex items-center justify-between">
             <h2 className="text-sheet font-semibold">Filters</h2>
-            <button type="button" onClick={() => setFilters((f) => ({ ...f, stages: [], highOnly: false, noSiteOnly: false }))} className="text-[15px] text-muted-foreground hover:text-foreground">
+            <button type="button" onClick={() => setFilters((f) => ({ ...f, stages: [], highOnly: false, noSiteOnly: false, productId: null }))} className="text-[15px] text-muted-foreground hover:text-foreground">
               Reset
             </button>
           </div>
@@ -373,6 +379,24 @@ export function TerritoryMap({
               })}
             </div>
           </fieldset>
+          {products.some((p) => p.active) ? (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 text-label font-medium text-muted-foreground">Product to pitch</legend>
+              <div className="flex flex-wrap gap-1.5">
+                {products
+                  .filter((p) => p.active)
+                  .map((p) => {
+                    const on = filters.productId === p.id;
+                    return (
+                      <Chip key={p.id} selected={on} onClick={() => setFilters((f) => ({ ...f, productId: on ? null : p.id }))}>
+                        <span aria-hidden className="size-1.5 rounded-full" style={{ background: p.color ?? "var(--muted-foreground)" }} />
+                        {productLabel(p)}
+                      </Chip>
+                    );
+                  })}
+              </div>
+            </fieldset>
+          ) : null}
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-2 text-label font-medium text-muted-foreground">Show only</legend>
             <div className="flex flex-wrap gap-1.5">
@@ -396,6 +420,7 @@ function SelectionCard({
   nextStop,
   travelMode,
   tz,
+  product,
   onClose,
 }: {
   r: DirectoryRow;
@@ -404,18 +429,20 @@ function SelectionCard({
   nextStop: number;
   travelMode: "walking" | "driving";
   tz: string;
+  product: Product | null;
   onClose: () => void;
 }) {
   const [pending, start] = useTransition();
   const meta = [r.industry, r.address, distance].filter(Boolean).join(" · ");
   const nav = directionsUrl({ lat: r.lat, lng: r.lng, address: r.address, name: r.name }, travelMode);
 
-  const add = () =>
+  const add = (tomorrow = false) =>
     start(async () => {
-      const res = await addRouteStop(r.id);
+      const res = await addRouteStop(r.id, tomorrow ? dayFromToday(1, tz) : undefined);
       if (!res.ok) return void toast.error(res.error);
       const stopId = res.data.stopId;
-      toast.success(res.data.alreadyOnRoute ? `Already stop ${res.data.stopOrder}` : `Added · stop ${res.data.stopOrder}`, {
+      const when = tomorrow ? "tomorrow's route" : "today's route";
+      toast.success(res.data.alreadyOnRoute ? `Already stop ${res.data.stopOrder} on ${when}` : `Added to ${when} · stop ${res.data.stopOrder}`, {
         action: res.data.alreadyOnRoute ? undefined : { label: "Undo", onClick: () => void removeRouteStop(stopId).then((x) => !x.ok && toast.error(x.error)) },
       });
     });
@@ -449,6 +476,7 @@ function SelectionCard({
             {PRIORITY_LABEL[r.priority]}
           </span>
         ) : null}
+        {product ? <ProductChip label={productLabel(product)} color={product.color} /> : null}
         <SiteBadge status={r.assessment} score={r.score} long />
         <span className="text-label text-subtle">{lastTouch(r, tz)}</span>
       </div>
@@ -459,10 +487,15 @@ function SelectionCard({
             <span className="text-muted-foreground">· Remove</span>
           </Button>
         ) : (
-          <Button variant="primary" size="lg" className="col-span-2" pending={pending} pendingLabel="Adding" onClick={add}>
-            <Plus className="size-[18px]" strokeWidth={2} aria-hidden />
-            Add to Route · stop {nextStop}
-          </Button>
+          <div className="col-span-2 flex flex-col gap-1">
+            <Button variant="primary" size="lg" pending={pending} pendingLabel="Adding" onClick={() => add()}>
+              <Plus className="size-[18px]" strokeWidth={2} aria-hidden />
+              Add to Route · stop {nextStop}
+            </Button>
+            <button type="button" disabled={pending} onClick={() => add(true)} className="self-center py-1 text-[12.5px] text-muted-foreground hover:text-foreground disabled:opacity-50">
+              Add to tomorrow instead
+            </button>
+          </div>
         )}
         <Button asChild variant="secondary">
           <Link href={`/prospects/${r.id}?from=map`}>

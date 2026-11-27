@@ -53,6 +53,7 @@ const businessSchema = z.object({
     .refine((v) => v !== "invalid", "Enter a website like example.com"),
   no_website: z.boolean().default(false),
   priority: z.enum(PRIORITIES).nullable().optional(),
+  target_product_id: z.uuid().nullable().optional(),
   notes: z.string().trim().max(10000).optional().transform((v) => v || null),
 });
 export type BusinessInput = z.input<typeof businessSchema>;
@@ -91,6 +92,7 @@ export async function saveBusiness(input: BusinessInput): Promise<ActionResult<{
   const row = {
     ...v,
     priority: v.priority ?? null,
+    target_product_id: v.target_product_id ?? null,
     website: no_website ? null : website,
     website_assessment_status: status,
     ...(coords ?? {}),

@@ -11,6 +11,7 @@ import { Segmented } from "@/components/ui/segmented";
 import { NativeSelect } from "@/components/ui/select";
 import { Sheet } from "@/components/ui/sheet";
 import { PRIORITIES, PRIORITY_LABEL, type Priority } from "@/config/domain";
+import type { Product } from "@/features/products/types";
 import { cn } from "@/lib/utils/cn";
 import { displayUrl, formatPhone } from "@/lib/utils/normalize";
 import { deleteBusiness, deleteContact, saveAssessment, saveBusiness, saveContact } from "../actions";
@@ -97,6 +98,7 @@ type BusinessDraft = {
   website: string;
   no_website: boolean;
   priority: Priority | "none";
+  productId: string;
   notes: string;
 };
 
@@ -111,6 +113,7 @@ const blankBusiness = (city: string | null, state: string | null): BusinessDraft
   website: "",
   no_website: false,
   priority: "none",
+  productId: "",
   notes: "",
 });
 
@@ -123,11 +126,13 @@ export function BusinessSheet({
   onClose,
   business,
   defaults,
+  products,
 }: {
   open: boolean;
   onClose: () => void;
   business: BusinessProfile | null;
   defaults?: { city: string | null; state: string | null };
+  products: Product[];
 }) {
   const router = useRouter();
   const from = (b: BusinessProfile): BusinessDraft => ({
@@ -141,6 +146,7 @@ export function BusinessSheet({
     website: b.website ? displayUrl(b.website) : "",
     no_website: b.assessment.status === "no_website",
     priority: b.priority ?? "none",
+    productId: b.targetProductId ?? "",
     notes: b.notes ?? "",
   });
   const [d, setD] = useState<BusinessDraft>(() => (business ? from(business) : blankBusiness(defaults?.city ?? null, defaults?.state ?? null)));
@@ -164,7 +170,8 @@ export function BusinessSheet({
   const save = () =>
     start(async () => {
       setErrors({});
-      const res = await saveBusiness({ id: business?.id, ...d, priority: d.priority === "none" ? null : d.priority });
+      const { productId, ...rest } = d;
+      const res = await saveBusiness({ id: business?.id, ...rest, priority: d.priority === "none" ? null : d.priority, target_product_id: productId || null });
       if (!res.ok) return setErrors(res.fieldErrors ?? { name: res.error });
       const where = res.data.located === false ? " Couldn't place the address on the map, so the pin didn't move." : "";
       toast.success((business ? "Saved." : "Business added.") + where);
@@ -196,6 +203,20 @@ export function BusinessSheet({
           options={[{ value: "none" as const, label: "None" }, ...PRIORITIES.map((p) => ({ value: p, label: PRIORITY_LABEL[p] }))]}
         />
       </div>
+      {products.length ? (
+        <Field label="Product to pitch" htmlFor="biz-product" hint="New deals for this business use its name and prices.">
+          <NativeSelect id="biz-product" value={d.productId} onChange={(e) => set({ productId: e.target.value })}>
+            <option value="">None</option>
+            {products
+              .filter((p) => p.active || p.id === d.productId)
+              .map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+          </NativeSelect>
+        </Field>
+      ) : null}
       <Field label="Notes" htmlFor="biz-notes">
         <Textarea id="biz-notes" value={d.notes} maxLength={10000} onChange={(e) => set({ notes: e.target.value })} placeholder="Hours, parking, who to ask for…" />
       </Field>
@@ -418,7 +439,7 @@ export function ContactSheet({ open, onClose, businessId, contact, isFirst }: { 
  * The profile's editors, driven by `?edit=business | assessment | contact | contact:<id>`
  * so every entry point is a plain link and Back closes the sheet.
  */
-export function ProfileEditors({ business }: { business: BusinessProfile }) {
+export function ProfileEditors({ business, products }: { business: BusinessProfile; products: Product[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -433,7 +454,7 @@ export function ProfileEditors({ business }: { business: BusinessProfile }) {
   const contact = contactId ? (business.contacts.find((c) => c.id === contactId) ?? null) : null;
   return (
     <>
-      <BusinessSheet open={edit === "business"} onClose={close} business={business} />
+      <BusinessSheet open={edit === "business"} onClose={close} business={business} products={products} />
       <AssessmentSheet open={edit === "assessment"} onClose={close} business={business} />
       <ContactSheet open={edit === "contact" || !!contact} onClose={close} businessId={business.id} contact={contact} isFirst={!business.contacts.length} />
     </>
@@ -441,7 +462,7 @@ export function ProfileEditors({ business }: { business: BusinessProfile }) {
 }
 
 /** The directory's "+" button and its sheet (`?new=1`). */
-export function NewBusinessButton({ defaults }: { defaults: { city: string | null; state: string | null } }) {
+export function NewBusinessButton({ defaults, products }: { defaults: { city: string | null; state: string | null }; products: Product[] }) {
   const router = useRouter();
   const params = useSearchParams();
   const open = params.get("new") === "1";
@@ -457,7 +478,7 @@ export function NewBusinessButton({ defaults }: { defaults: { city: string | nul
       <button type="button" onClick={() => setOpen(true)} aria-label="Add a business" className={cn("flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover")}>
         <Plus className="size-5" strokeWidth={2} />
       </button>
-      <BusinessSheet open={open} onClose={() => setOpen(false)} business={null} defaults={defaults} />
+      <BusinessSheet open={open} onClose={() => setOpen(false)} business={null} defaults={defaults} products={products} />
     </>
   );
 }

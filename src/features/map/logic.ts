@@ -7,12 +7,13 @@ export type MapFilters = {
   stages: Stage[]; // empty = every stage
   highOnly: boolean;
   noSiteOnly: boolean;
+  productId: string | null;
 };
 
-export const DEFAULT_FILTERS: MapFilters = { unvisited: false, industry: null, stages: [], highOnly: false, noSiteOnly: false };
+export const DEFAULT_FILTERS: MapFilters = { unvisited: false, industry: null, stages: [], highOnly: false, noSiteOnly: false, productId: null };
 
 /** Filters behind the sliders button (the chips row shows the rest). */
-export const sheetFilterCount = (f: MapFilters) => (f.stages.length ? 1 : 0) + (f.highOnly ? 1 : 0) + (f.noSiteOnly ? 1 : 0);
+export const sheetFilterCount = (f: MapFilters) => (f.stages.length ? 1 : 0) + (f.highOnly ? 1 : 0) + (f.noSiteOnly ? 1 : 0) + (f.productId ? 1 : 0);
 
 export function matchesMapFilters(r: DirectoryRow, f: MapFilters): boolean {
   if (f.unvisited && r.visitedAt) return false;
@@ -20,6 +21,7 @@ export function matchesMapFilters(r: DirectoryRow, f: MapFilters): boolean {
   if (f.stages.length && !f.stages.includes(r.stage)) return false;
   if (f.highOnly && r.priority !== "high") return false;
   if (f.noSiteOnly && r.website && r.assessment !== "no_website") return false;
+  if (f.productId && r.productId !== f.productId) return false;
   return true;
 }
 

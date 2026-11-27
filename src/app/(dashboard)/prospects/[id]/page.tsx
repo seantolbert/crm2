@@ -12,6 +12,9 @@ import { AssessmentCard, ContactRow, SalesCard } from "@/features/businesses/com
 import { QuickActions } from "@/features/businesses/components/quick-actions";
 import { StagePicker } from "@/features/businesses/components/stage-picker";
 import { getBusinessProfile } from "@/features/businesses/queries";
+import { getProducts } from "@/features/products/queries";
+import { productLabel } from "@/features/products/types";
+import { ProductChip } from "@/components/shared/product-chip";
 import { Timeline } from "@/features/interactions/components/timeline";
 import { getSettings } from "@/features/settings/queries";
 import { TaskRow } from "@/features/tasks/components/task-row";
@@ -40,13 +43,14 @@ export async function generateMetadata(props: PageProps<"/prospects/[id]">): Pro
 /** Business profile (1d). */
 export default async function BusinessProfilePage(props: PageProps<"/prospects/[id]">) {
   const [{ id }, search] = await Promise.all([props.params, props.searchParams]);
-  const [b, settings] = await Promise.all([load(id), getSettings()]);
+  const [b, settings, products] = await Promise.all([load(id), getSettings(), getProducts()]);
   if (!b) notFound();
   const tz = settings.timezone;
   const from = typeof search.from === "string" ? search.from : "";
   const routeId = from.startsWith("route:") ? from.slice(6) : null;
   const back = routeId && uuid.safeParse(routeId).success ? { label: "Route", href: `/routes/${routeId}` } : (BACK[from] ?? BACK.prospects!);
   const place = [b.address, b.city, b.state].filter(Boolean).join(", ");
+  const product = products.find((p) => p.id === b.targetProductId) ?? null;
   // Editors open via ?edit=…, keeping `from` so Back still works after closing.
   const editHref = (kind: string) => {
     const q = new URLSearchParams();
@@ -71,7 +75,7 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
         <header className="flex flex-col gap-2">
           <h1 className="text-profile leading-[1.15] font-semibold tracking-[-0.025em]">{b.name}</h1>
           {b.industry || place ? <p className="text-body text-muted-foreground">{[b.industry, place].filter(Boolean).join(" · ")}</p> : null}
-          <div className="mt-0.5 flex items-center gap-1.5">
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
             <StagePicker businessId={b.id} stage={b.stage} />
             {b.priority ? (
               <span className="inline-flex items-center gap-1.5 rounded-xs bg-elevated px-2 py-[3px] text-label font-medium">
@@ -79,6 +83,7 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
                 {PRIORITY_LABEL[b.priority]} priority
               </span>
             ) : null}
+            {product ? <ProductChip label={productLabel(product)} color={product.color} /> : null}
           </div>
         </header>
 
@@ -114,7 +119,7 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
           {b.activity.length ? <Timeline items={b.activity} tz={tz} /> : <p className="text-[13px] text-subtle">Nothing logged yet. Log your first visit above.</p>}
         </Section>
       </div>
-      <ProfileEditors business={b} />
+      <ProfileEditors business={b} products={products} />
     </Screen>
   );
 }

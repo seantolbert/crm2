@@ -8,6 +8,7 @@ import { SiteBadge } from "@/components/shared/site-badge";
 import { StagePill } from "@/components/shared/stage-pill";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Chip } from "@/components/ui/chip";
+import { productLabel, type Product } from "@/features/products/types";
 import { useLocation } from "@/lib/hooks/use-location";
 import { miles } from "@/lib/utils/format";
 import {
@@ -25,8 +26,8 @@ import {
 } from "../directory";
 
 const PAGE = 150;
-function Row({ r, tz }: { r: ReturnType<typeof sortRows>[number]; tz: string }) {
-  const meta = [r.industry, streetOf(r.address), r.meters != null ? miles(r.meters) : null].filter(Boolean).join(" · ");
+function Row({ r, tz, product }: { r: ReturnType<typeof sortRows>[number]; tz: string; product: Product | null }) {
+  const meta = [product ? productLabel(product) : r.industry, streetOf(r.address), r.meters != null ? miles(r.meters) : null].filter(Boolean).join(" · ");
   const next = nextUp(r, tz);
   return (
     <li className="border-b border-divider [content-visibility:auto] [contain-intrinsic-size:auto_84px]">
@@ -36,7 +37,12 @@ function Row({ r, tz }: { r: ReturnType<typeof sortRows>[number]; tz: string }) 
           <span className="min-w-0 flex-1 truncate text-name font-semibold">{r.name}</span>
           <SiteBadge status={r.assessment} score={r.score} />
         </div>
-        {meta ? <div className="truncate pl-[15px] text-meta text-muted-foreground">{meta}</div> : null}
+        {meta ? (
+          <div className="flex items-center gap-1.5 truncate pl-[15px] text-meta text-muted-foreground">
+            {product ? <span aria-hidden className="size-1.5 flex-none rounded-full" style={{ background: product.color ?? "var(--muted-foreground)" }} /> : null}
+            <span className="truncate">{meta}</span>
+          </div>
+        ) : null}
         <div className="flex items-center gap-2 pl-[15px] text-label">
           <StagePill stage={r.stage} size="sm" />
           <span className="flex-none text-subtle">{lastTouch(r, tz)}</span>
@@ -52,7 +58,8 @@ function Row({ r, tz }: { r: ReturnType<typeof sortRows>[number]; tz: string }) 
  * distance sort are instant and work with a weak signal. State lives in the URL (replace,
  * not push) so Back from a profile returns to the same view.
  */
-export function Directory({ rows, tz, truncated }: { rows: DirectoryRow[]; tz: string; truncated: boolean }) {
+export function Directory({ rows, tz, truncated, products }: { rows: DirectoryRow[]; tz: string; truncated: boolean; products: Product[] }) {
+  const productById = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [filter, setFilter] = useState<QuickFilter>((params.get("f") as QuickFilter) || "all");
@@ -82,6 +89,7 @@ export function Directory({ rows, tz, truncated }: { rows: DirectoryRow[]; tz: s
     { value: "high", label: "High priority" },
     { value: "unvisited", label: "Not visited" },
     { value: "no_site", label: "No website" },
+    ...products.filter((p) => p.active && rows.some((r) => r.productId === p.id)).map((p) => ({ value: `product:${p.id}` as QuickFilter, label: productLabel(p) })),
     ...industries.map((g) => ({ value: `industry:${g}` as QuickFilter, label: g })),
   ];
 
@@ -168,7 +176,7 @@ export function Directory({ rows, tz, truncated }: { rows: DirectoryRow[]; tz: s
       {shown.length ? (
         <ul className="mt-1 flex flex-col">
           {shown.slice(0, limit).map((r) => (
-            <Row key={r.id} r={r} tz={tz} />
+            <Row key={r.id} r={r} tz={tz} product={r.productId ? (productById.get(r.productId) ?? null) : null} />
           ))}
         </ul>
       ) : rows.length ? (

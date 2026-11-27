@@ -6,6 +6,7 @@ import { Screen } from "@/components/layout/screen";
 import { RouteMiniMap } from "@/features/routes/components/route-mini-map";
 import { RoutePlanner } from "@/features/routes/components/route-planner";
 import { getRoute } from "@/features/routes/queries";
+import { getProducts } from "@/features/products/queries";
 import { getSettings } from "@/features/settings/queries";
 import { routeTitle } from "@/lib/utils/dates";
 import { duration, miles, pluralize } from "@/lib/utils/format";
@@ -16,7 +17,7 @@ export const metadata: Metadata = { title: "Route" };
 /** Route planner: one day's stops, in order, with navigate / optimize / reorder. */
 export default async function RoutePage(props: PageProps<"/routes/[id]">) {
   const { id } = await props.params;
-  const [route, settings] = await Promise.all([uuid.safeParse(id).success ? getRoute(id) : null, getSettings()]);
+  const [route, settings, products] = await Promise.all([uuid.safeParse(id).success ? getRoute(id) : null, getSettings(), getProducts()]);
   if (!route) notFound();
   const tz = settings.timezone;
   const pending = route.stops.filter((s) => s.status === "pending").length;
@@ -45,7 +46,7 @@ export default async function RoutePage(props: PageProps<"/routes/[id]">) {
             <RouteMiniMap stops={route.stops} polyline={route.summary?.polyline ?? null} height={150} />
           </div>
         ) : null}
-        <RoutePlanner route={route} tz={tz} travelMode={settings.travelMode} />
+        <RoutePlanner route={route} tz={tz} travelMode={settings.travelMode} products={products} />
       </div>
     </Screen>
   );

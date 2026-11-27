@@ -7,7 +7,7 @@ const now = new Date("2026-11-27T15:00:00Z"); // Fri
 const row = (o: Partial<DirectoryRow>): DirectoryRow => ({
   id: o.name ?? "x", name: "Biz", industry: null, address: null, city: null, website: null, lat: null, lng: null,
   score: null, assessment: "not_audited", priority: null, stage: "prospect", visitedAt: null, lastType: null,
-  lastAt: null, nextTitle: null, nextDue: null, createdAt: "2026-11-01T00:00:00Z", ...o,
+  lastAt: null, nextTitle: null, nextDue: null, createdAt: "2026-11-01T00:00:00Z", productId: null, ...o,
 });
 
 describe("directory formatting", () => {
@@ -49,6 +49,8 @@ describe("directory filtering and sorting", () => {
     expect([a, b, c].filter((r) => matchesFilter(r, "unvisited")).map((r) => r.name)).toEqual(["Café Lumière", "Oakridge"]);
     expect([a, b, c].filter((r) => matchesFilter(r, "no_site")).map((r) => r.name)).toEqual(["Café Lumière", "Oakridge"]);
     expect(matchesFilter(a, "industry:window")).toBe(true);
+    expect(matchesFilter({ ...a, productId: "p1" }, "product:p1")).toBe(true);
+    expect(matchesFilter(b, "product:p1")).toBe(false);
   });
   it("sorts nearest first with unlocated rows last", () => {
     const out = sortRows([c, b, a], "nearest", { lat: 38.8848, lng: -77.1794 });

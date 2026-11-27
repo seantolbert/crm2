@@ -12,6 +12,9 @@ export type Settings = {
   timezone: string;
   travelMode: "walking" | "driving";
   visitMinutes: number;
+  startAddress: string | null;
+  start: { lat: number; lng: number } | null;
+  fieldHours: number;
 };
 
 export const getSettings = cache(async (): Promise<Settings> => {
@@ -29,6 +32,9 @@ export const getSettings = cache(async (): Promise<Settings> => {
     timezone: data?.timezone ?? DEFAULT_TZ,
     travelMode: (data?.travel_mode as Settings["travelMode"]) ?? "walking",
     visitMinutes: data?.visit_minutes ?? 20,
+    startAddress: data?.start_address ?? null,
+    start: data?.start_latitude != null && data.start_longitude != null ? { lat: data.start_latitude, lng: data.start_longitude } : null,
+    fieldHours: Number(data?.field_hours ?? 4),
   };
 });
 

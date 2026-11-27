@@ -17,6 +17,8 @@ type Values = {
   timezone: string;
   travel_mode: "walking" | "driving";
   visit_minutes: number;
+  start_address: string;
+  field_hours: number;
 };
 
 export function SettingsForm({ initial, timezones }: { initial: Values; timezones: string[] }) {
@@ -93,6 +95,12 @@ export function SettingsForm({ initial, timezones }: { initial: Values; timezone
         </Field>
         <Field label="Minutes per visit" htmlFor="vm" hint="Used for “time left” on today's route." error={errors.visit_minutes}>
           <Input id="vm" inputMode="numeric" className="tnum" value={v.visit_minutes} onChange={(e) => set("visit_minutes", e.target.value as unknown as number)} />
+        </Field>
+        <Field label="Where your day starts" htmlFor="sa" hint="Home, office or where you park. Plan tomorrow starts the route here." error={errors.start_address}>
+          <Input id="sa" autoComplete="street-address" value={v.start_address} onChange={(e) => set("start_address", e.target.value)} placeholder="123 Main St, Falls Church, VA" />
+        </Field>
+        <Field label="Hours in the field" htmlFor="fh" hint="How long a planned route should take, travel and visits included." error={errors.field_hours}>
+          <Input id="fh" inputMode="decimal" className="tnum" value={v.field_hours} onChange={(e) => set("field_hours", e.target.value as unknown as number)} />
         </Field>
       </section>
 

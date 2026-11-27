@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
+import { productLabel, type Product } from "@/features/products/types";
 import { useLocation } from "@/lib/hooks/use-location";
 import { multiStopDirectionsUrl } from "@/lib/maps/geo";
 import { cn } from "@/lib/utils/cn";
@@ -40,7 +41,11 @@ function Badge({ stop }: { stop: RouteStop }) {
  * per-stop menu, a Reorder mode with up/down arrows, Optimize, and Navigate through the
  * next stops in Google Maps. Every change is optimistic and saved with one RPC.
  */
-export function RoutePlanner({ route, tz, travelMode }: { route: RouteDetail; tz: string; travelMode: "walking" | "driving" }) {
+export function RoutePlanner({ route, tz, travelMode, products }: { route: RouteDetail; tz: string; travelMode: "walking" | "driving"; products: Product[] }) {
+  const productName = (id: string | null) => {
+    const p = id ? products.find((x) => x.id === id) : null;
+    return p ? productLabel(p) : null;
+  };
   const [order, setOrder] = useState(() => route.stops.map((s) => s.id));
   const [synced, setSynced] = useState(route.stops);
   if (synced !== route.stops) {
@@ -105,7 +110,7 @@ export function RoutePlanner({ route, tz, travelMode }: { route: RouteDetail; tz
         <Link href={profile} className="flex min-w-0 flex-1 flex-col gap-0.5 py-1">
           <span className={cn("truncate text-name font-semibold", s.status === "skipped" && "text-muted-foreground")}>{s.business.name}</span>
           <span className="truncate text-meta text-subtle">
-            {[s.legMeters != null && s.status === "pending" ? miles(s.legMeters) : null, stopMeta(s, tz), s.business.lat == null ? "no location" : null]
+            {[s.legMeters != null && s.status === "pending" ? miles(s.legMeters) : null, productName(s.business.productId), stopMeta(s, tz), s.business.lat == null ? "no location" : null]
               .filter(Boolean)
               .join(" · ")}
           </span>

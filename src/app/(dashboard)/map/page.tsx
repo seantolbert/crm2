@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { getDirectory } from "@/features/businesses/queries";
 import { TerritoryMap, type MapRoute } from "@/features/map/components/territory-map";
 import { getTodayRoute } from "@/features/routes/queries";
+import { getProducts } from "@/features/products/queries";
 import { getSettings } from "@/features/settings/queries";
 
 export const metadata: Metadata = { title: "Map" };
@@ -24,7 +25,7 @@ export default async function MapPage(props: PageProps<"/map">) {
       </Screen>
     );
   }
-  const [{ rows }, today, settings, search] = await Promise.all([getDirectory(), getTodayRoute(), getSettings(), props.searchParams]);
+  const [{ rows }, today, settings, search, products] = await Promise.all([getDirectory(), getTodayRoute(), getSettings(), props.searchParams, getProducts()]);
   const route: MapRoute | null = today
     ? {
         polyline: today.summary?.polyline ?? null,
@@ -47,6 +48,7 @@ export default async function MapPage(props: PageProps<"/map">) {
       travelMode={settings.travelMode}
       tz={settings.timezone}
       initialSelected={typeof search.b === "string" ? search.b : null}
+      products={products}
     />
   );
 }

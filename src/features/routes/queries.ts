@@ -26,6 +26,7 @@ export type RouteStop = {
     lastInteractionAt: string | null;
     nextTaskTitle: string | null;
     nextTaskDueAt: string | null;
+    productId: string | null;
   };
   /** Distance/time of the leg arriving at this stop (null for the first stop or when unknown). */
   legMeters: number | null;
@@ -76,7 +77,7 @@ async function hydrate(route: { id: string; name: string | null; route_date: str
   const { data: biz } = ids.length
     ? await supabase
         .from("business_list")
-        .select("id, name, industry, latitude, longitude, google_place_id, address, stage, website_assessment_status, website_score, last_interaction_type, last_interaction_at, next_task_title, next_task_due_at")
+        .select("id, name, industry, latitude, longitude, google_place_id, address, stage, website_assessment_status, website_score, last_interaction_type, last_interaction_at, next_task_title, next_task_due_at, target_product_id")
         .in("id", ids)
     : { data: [] };
   const byId = new Map((biz ?? []).map((b) => [b.id!, b]));
@@ -105,6 +106,7 @@ async function hydrate(route: { id: string; name: string | null; route_date: str
         lastInteractionAt: b?.last_interaction_at ?? null,
         nextTaskTitle: b?.next_task_title ?? null,
         nextTaskDueAt: b?.next_task_due_at ?? null,
+        productId: b?.target_product_id ?? null,
       },
     };
   });

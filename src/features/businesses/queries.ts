@@ -22,6 +22,7 @@ export type BusinessProfile = {
   longitude: number | null;
   googlePlaceId: string | null;
   priority: Priority | null;
+  targetProductId: string | null;
   stage: Stage;
   assessment: {
     status: AssessmentStatus;
@@ -114,6 +115,7 @@ export const getBusinessProfile = cache(async (id: string): Promise<BusinessProf
     longitude: b.longitude,
     googlePlaceId: b.google_place_id,
     priority: (b.priority as Priority | null) ?? null,
+    targetProductId: b.target_product_id,
     stage: (pipeline.data?.stage as Stage | undefined) ?? "prospect",
     assessment: {
       status: b.website_assessment_status as AssessmentStatus,
@@ -152,7 +154,7 @@ export async function getDirectory(): Promise<{ rows: DirectoryRow[]; truncated:
   const { data, error } = await supabase
     .from("business_list")
     .select(
-      "id, name, industry, address, city, website, latitude, longitude, website_score, website_assessment_status, priority, stage, visited_at, last_interaction_type, last_interaction_at, next_task_title, next_task_due_at, created_at",
+      "id, name, industry, address, city, website, latitude, longitude, website_score, website_assessment_status, priority, stage, visited_at, last_interaction_type, last_interaction_at, next_task_title, next_task_due_at, created_at, target_product_id",
     )
     .neq("status", "active_client")
     .order("name")
@@ -178,6 +180,7 @@ export async function getDirectory(): Promise<{ rows: DirectoryRow[]; truncated:
       nextTitle: r.next_task_title,
       nextDue: r.next_task_due_at,
       createdAt: r.created_at!,
+      productId: r.target_product_id ?? null,
     }),
   );
   return { rows, truncated: (data?.length ?? 0) > DIRECTORY_LIMIT };

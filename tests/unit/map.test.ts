@@ -5,7 +5,7 @@ import { boundsOf, DEFAULT_FILTERS, inBounds, matchesMapFilters, searchMap, shee
 const row = (o: Partial<DirectoryRow>): DirectoryRow => ({
   id: o.name ?? "x", name: "Biz", industry: null, address: null, city: null, website: "https://x.com", lat: 38.88, lng: -77.17,
   score: null, assessment: "not_audited", priority: null, stage: "prospect", visitedAt: null, lastType: null,
-  lastAt: null, nextTitle: null, nextDue: null, createdAt: "2026-11-01T00:00:00Z", ...o,
+  lastAt: null, nextTitle: null, nextDue: null, createdAt: "2026-11-01T00:00:00Z", productId: null, ...o,
 });
 
 describe("map filters", () => {
@@ -23,6 +23,8 @@ describe("map filters", () => {
     expect(matchesMapFilters(visited, { ...DEFAULT_FILTERS, noSiteOnly: true })).toBe(false);
     expect(matchesMapFilters(fresh, { ...DEFAULT_FILTERS, noSiteOnly: true })).toBe(true);
     expect(sheetFilterCount({ ...DEFAULT_FILTERS, stages: ["won", "lost"], highOnly: true, unvisited: true })).toBe(2);
+    expect(matchesMapFilters({ ...fresh, productId: "p1" }, { ...DEFAULT_FILTERS, productId: "p1" })).toBe(true);
+    expect(matchesMapFilters(fresh, { ...DEFAULT_FILTERS, productId: "p1" })).toBe(false);
   });
 });
 

@@ -22,9 +22,10 @@ export type DirectoryRow = {
   nextTitle: string | null;
   nextDue: string | null;
   createdAt: string;
+  productId: string | null;
 };
 
-export type QuickFilter = "all" | "high" | "unvisited" | "no_site" | `industry:${string}`;
+export type QuickFilter = "all" | "high" | "unvisited" | "no_site" | `industry:${string}` | `product:${string}`;
 export type SortKey = "nearest" | "priority" | "stale" | "next" | "name";
 
 export const SORT_LABEL: Record<SortKey, string> = {
@@ -81,6 +82,7 @@ export function matchesFilter(r: DirectoryRow, f: QuickFilter): boolean {
       // Missing URL counts here even if unconfirmed: either way there's no site to show.
       return r.assessment === "no_website" || !r.website;
     default:
+      if (f.startsWith("product:")) return r.productId === f.slice("product:".length);
       return industryGroup(r.industry)?.toLowerCase() === f.slice("industry:".length).toLowerCase();
   }
 }

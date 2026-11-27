@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Board } from "@/features/pipeline/components/board";
 import { openTotals } from "@/features/pipeline/logic";
 import { getPipeline } from "@/features/pipeline/queries";
+import { getProducts } from "@/features/products/queries";
 import { getSettings } from "@/features/settings/queries";
 import { money, moneyCompact, pluralize } from "@/lib/utils/format";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "Pipeline" };
 
 /** Deals by stage. */
 export default async function PipelinePage() {
-  const [deals, settings] = await Promise.all([getPipeline(), getSettings()]);
+  const [deals, settings, products] = await Promise.all([getPipeline(), getSettings(), getProducts()]);
   const t = openTotals(deals);
   return (
     <Screen className="lg:max-w-none">
@@ -30,7 +31,7 @@ export default async function PipelinePage() {
           ) : null}
         </header>
         {deals.length ? (
-          <Board deals={deals} tz={settings.timezone} />
+          <Board deals={deals} tz={settings.timezone} products={products} />
         ) : (
           <EmptyState icon={SquareKanban} title="No deals yet" body="Set a stage past Prospect when you log a visit, and the deal shows up here." action={{ label: "Open prospects", href: "/prospects" }} />
         )}

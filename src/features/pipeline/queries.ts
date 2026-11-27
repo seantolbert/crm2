@@ -9,7 +9,7 @@ export async function getPipeline(): Promise<PipelineDeal[]> {
   const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const { data: deals, error } = await supabase
     .from("deals")
-    .select("id, title, stage, one_time_value, monthly_recurring_value, business_id, created_at, closed_at, lost_reason, businesses(name, industry)")
+    .select("id, title, stage, one_time_value, monthly_recurring_value, business_id, created_at, closed_at, lost_reason, product_id, businesses(name, industry)")
     .or(`closed_at.is.null,closed_at.gte.${since}`)
     .order("created_at")
     .limit(1000);
@@ -40,5 +40,6 @@ export async function getPipeline(): Promise<PipelineDeal[]> {
     lostReason: d.lost_reason,
     nextTaskTitle: nextBy.get(d.business_id)?.next_task_title ?? null,
     nextTaskDue: nextBy.get(d.business_id)?.next_task_due_at ?? null,
+    productId: d.product_id,
   }));
 }

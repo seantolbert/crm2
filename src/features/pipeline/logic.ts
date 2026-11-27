@@ -14,6 +14,7 @@ export type PipelineDeal = {
   lostReason: string | null;
   nextTaskTitle: string | null;
   nextTaskDue: string | null;
+  productId: string | null;
 };
 
 export type Column = { stage: Stage; deals: PipelineDeal[]; total: number; monthly: number };

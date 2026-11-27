@@ -10,12 +10,13 @@ import { Input } from "@/components/ui/input";
 import { Sheet } from "@/components/ui/sheet";
 import { STAGE_META, STAGES, type Stage } from "@/config/domain";
 import { cn } from "@/lib/utils/cn";
+import { productLabel, type Product } from "@/features/products/types";
 import { relativeDay } from "@/lib/utils/dates";
 import { money, moneyCompact, pluralize } from "@/lib/utils/format";
 import { moveDeal, updateDeal } from "../actions";
 import { columns, daysInStage, moveConsequence, type PipelineDeal } from "../logic";
 
-function DealCard({ d, tz, onOpen, draggable }: { d: PipelineDeal; tz: string; onOpen: () => void; draggable: boolean }) {
+function DealCard({ d, tz, onOpen, draggable, product }: { d: PipelineDeal; tz: string; onOpen: () => void; draggable: boolean; product: Product | null }) {
   const days = daysInStage(d);
   const closed = d.stage === "won" || d.stage === "lost";
   return (
@@ -30,7 +31,10 @@ function DealCard({ d, tz, onOpen, draggable }: { d: PipelineDeal; tz: string; o
       className="flex w-full flex-col gap-1.5 rounded-lg border border-border bg-card p-3 text-left hover:bg-elevated active:bg-elevated"
     >
       <span className="truncate text-name font-semibold">{d.businessName}</span>
-      <span className="truncate text-meta text-muted-foreground">{[d.title, d.industry].filter(Boolean).join(" · ")}</span>
+      <span className="flex items-center gap-1.5 truncate text-meta text-muted-foreground">
+        {product ? <span aria-hidden className="size-1.5 flex-none rounded-full" style={{ background: product.color ?? "var(--muted-foreground)" }} /> : null}
+        <span className="truncate">{[d.title, d.industry].filter(Boolean).join(" · ")}</span>
+      </span>
       <span className="flex items-baseline gap-2">
         <span className="text-[15px] font-semibold tracking-[-0.01em] tnum">{money(d.oneTimeValue)}</span>
         {d.monthlyValue ? <span className="text-meta text-subtle tnum">+{money(d.monthlyValue)}/mo</span> : null}
@@ -156,7 +160,10 @@ function DealSheet({ deal, onClose, onMove }: { deal: PipelineDeal | null; onClo
  * Pipeline board. Columns snap one at a time on phones; on desktop cards can also be
  * dragged between columns. Moves show immediately and roll back if the save fails.
  */
-export function Board({ deals, tz }: { deals: PipelineDeal[]; tz: string }) {
+export function Board({ deals, tz, products }: { deals: PipelineDeal[]; tz: string; products: Product[] }) {
+  const [productFilter, setProductFilter] = useState<string | null>(null);
+  const productById = new Map(products.map((p) => [p.id, p]));
+  const inUse = products.filter((p) => deals.some((d) => d.productId === p.id));
   const [shown, applyMove] = useOptimistic(deals, (state, m: { id: string; stage: Stage; lostReason: string | null }) =>
     state.map((d) => (d.id === m.id ? { ...d, stage: m.stage, stageSince: new Date().toISOString(), lostReason: m.lostReason ?? d.lostReason } : d)),
   );
@@ -165,7 +172,7 @@ export function Board({ deals, tz }: { deals: PipelineDeal[]; tz: string }) {
   const [over, setOver] = useState<Stage | null>(null);
   // Deals rarely sit at Prospect (they start when a visit moves a business past it), so an
   // empty Prospect column is hidden rather than taking the whole first screen on a phone.
-  const cols = columns(shown).filter((c) => c.stage !== "prospect" || c.deals.length);
+  const cols = columns(productFilter ? shown.filter((d) => d.productId === productFilter) : shown).filter((c) => c.stage !== "prospect" || c.deals.length);
   const jump = (stage: Stage) =>
     document.getElementById(`col-${stage}`)?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
 
@@ -183,6 +190,22 @@ export function Board({ deals, tz }: { deals: PipelineDeal[]; tz: string }) {
 
   return (
     <>
+      {inUse.length ? (
+        <div role="group" aria-label="Filter by product" className="-mx-5 -mt-1 flex gap-1.5 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:px-0">
+          <button type="button" aria-pressed={!productFilter} onClick={() => setProductFilter(null)} className={cn("flex h-8 flex-none items-center rounded-sm px-3 text-[13px] font-medium", !productFilter ? "bg-foreground text-background" : "border border-border text-muted-foreground hover:bg-elevated")}>
+            All products
+          </button>
+          {inUse.map((p) => {
+            const on = productFilter === p.id;
+            return (
+              <button key={p.id} type="button" aria-pressed={on} onClick={() => setProductFilter(on ? null : p.id)} className={cn("flex h-8 flex-none items-center gap-1.5 rounded-sm px-3 text-[13px] font-medium", on ? "bg-foreground text-background" : "border border-border text-muted-foreground hover:bg-elevated")}>
+                <span aria-hidden className="size-1.5 rounded-full" style={{ background: p.color ?? "var(--muted-foreground)" }} />
+                {productLabel(p)}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
       <div role="group" aria-label="Jump to stage" className="-mx-5 -mt-1 flex gap-1.5 overflow-x-auto px-5 [scrollbar-width:none] lg:hidden">
         {cols.map((c) => (
           <button
@@ -235,7 +258,7 @@ export function Board({ deals, tz }: { deals: PipelineDeal[]; tz: string }) {
             </header>
             {c.stage === "won" || c.stage === "lost" ? <p className="-mt-1 px-1 text-[11px] text-subtle">Last 30 days</p> : null}
             {c.deals.length ? (
-              c.deals.map((d) => <DealCard key={d.id} d={d} tz={tz} onOpen={() => setOpenId(d.id)} draggable />)
+              c.deals.map((d) => <DealCard key={d.id} d={d} tz={tz} onOpen={() => setOpenId(d.id)} draggable product={d.productId ? (productById.get(d.productId) ?? null) : null} />)
             ) : (
               <p className="rounded-lg border border-dashed border-border px-3 py-5 text-center text-[12.5px] text-subtle">No deals</p>
             )}

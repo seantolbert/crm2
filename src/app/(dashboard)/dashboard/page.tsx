@@ -53,7 +53,22 @@ export default async function DashboardPage() {
 
         <MetricsGrid m={metrics} visited={route?.visitedCount ?? 0} totalStops={route?.stops.length ?? 0} />
 
-        <Section title="Today's route" action={route ? { label: "Edit", href: `/routes/${route.id}` } : undefined} className="gap-2.5">
+        <Section
+          title="Today's route"
+          action={
+            <span className="flex items-baseline gap-3">
+              <Link href="/plan" className="text-[13px] font-medium text-primary hover:text-primary-hover">
+                Plan tomorrow
+              </Link>
+              {route ? (
+                <Link href={`/routes/${route.id}`} className="text-[13px] text-muted-foreground hover:text-foreground">
+                  Edit
+                </Link>
+              ) : null}
+            </span>
+          }
+          className="gap-2.5"
+        >
           {route && route.stops.length ? (
             <Link href={`/routes/${route.id}`} className="overflow-hidden rounded-lg border border-border bg-card">
               <RouteMiniMap stops={route.stops} polyline={route.summary?.polyline ?? null} />

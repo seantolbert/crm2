@@ -3,7 +3,7 @@ import { columns, daysInStage, moveConsequence, openTotals, type PipelineDeal } 
 
 const deal = (o: Partial<PipelineDeal>): PipelineDeal => ({
   id: "d", title: "Website project", stage: "qualified", oneTimeValue: 1000, monthlyValue: 75, businessId: "b", businessName: "Biz",
-  industry: null, stageSince: "2026-11-20T00:00:00Z", closedAt: null, lostReason: null, nextTaskTitle: null, nextTaskDue: null, ...o,
+  industry: null, stageSince: "2026-11-20T00:00:00Z", closedAt: null, lostReason: null, nextTaskTitle: null, nextTaskDue: null, productId: null, ...o,
 });
 
 describe("pipeline", () => {
