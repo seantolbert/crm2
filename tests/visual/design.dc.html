@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F13;font-family:Geist,system-ui,sans-serif;color:#F5F7F8;-webkit-font-smoothing:antialiased}
+a{color:#74E0BC;text-decoration:none}a:hover{color:#53CDA6}
+.dv-turn{padding:48px 56px 40px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:12px;margin:0 0 28px}
+.dv-tid{font:600 10px 'Geist Mono',monospace;padding:3px 7px;background:#74E0BC;color:#0B1A15;border-radius:4px}
+.dv-tname{font:600 15px/1.2 Geist,sans-serif;color:#F5F7F8}
+.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px 'Geist Mono',monospace;padding:3px 7px;background:#22323B;color:#F5F7F8;border-radius:5px}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.3 Geist,sans-serif;color:#A7B6BD}
+.dv-card{max-width:100%;overflow:hidden}
+.dv-opt:target .dv-oid{background:#74E0BC;color:#0B1A15}
+.dv-next{margin:32px 0 0;font:12px/1.5 Geist,sans-serif;color:#71858F}
+</style>
+</helmet>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Fieldwork · design system + core mobile screens</span><span style="font-size:12px;color:#71858F">All businesses, people, metrics and interactions are fictional mock data.</span></div>
+<div class="dv-opts">
+
+<!-- ============ 1a DESIGN SYSTEM ============ -->
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Design system · tokens, type, components &amp; states</div>
+<div class="dv-card" style="width:1260px;background:#101820;border:1px solid #30424B;border-radius:16px;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:36px;height:36px;border-radius:10px;background:#74E0BC;display:flex;align-items:center;justify-content:center;color:#0B1A15"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"></circle><path d="M8.5 19h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"></path><circle cx="18" cy="5" r="2.5"></circle></svg></div>
+      <div style="font-size:26px;font-weight:600;letter-spacing:-0.03em">fieldwork</div>
+    </div>
+    <div style="font-size:13px;color:#A7B6BD;max-width:520px;text-align:right;line-height:1.5">Dark-first. Layered surfaces carry hierarchy; mint is reserved for the one primary action, active state or key metric on screen. Geist throughout, tabular figures for every number.</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Color</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#101820;border:1px solid #30424B"></div><div style="font-size:12px;font-weight:500">Background</div><div style="font:11px 'Geist Mono';color:#71858F">#101820 · bg</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#18252D;border:1px solid #30424B"></div><div style="font-size:12px;font-weight:500">Surface</div><div style="font:11px 'Geist Mono';color:#71858F">#18252D · surface</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#22323B;border:1px solid #30424B"></div><div style="font-size:12px;font-weight:500">Elevated</div><div style="font:11px 'Geist Mono';color:#71858F">#22323B · elevated</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#30424B"></div><div style="font-size:12px;font-weight:500">Border</div><div style="font:11px 'Geist Mono';color:#71858F">#30424B · border</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#74E0BC"></div><div style="font-size:12px;font-weight:500">Accent</div><div style="font:11px 'Geist Mono';color:#71858F">#74E0BC · primary</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#53CDA6"></div><div style="font-size:12px;font-weight:500">Accent hover</div><div style="font:11px 'Geist Mono';color:#71858F">#53CDA6</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#F5F7F8"></div><div style="font-size:12px;font-weight:500">Text</div><div style="font:11px 'Geist Mono';color:#71858F">#F5F7F8 · fg</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#A7B6BD"></div><div style="font-size:12px;font-weight:500">Text secondary</div><div style="font:11px 'Geist Mono';color:#71858F">#A7B6BD · muted-fg</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#71858F"></div><div style="font-size:12px;font-weight:500">Text muted</div><div style="font:11px 'Geist Mono';color:#71858F">#71858F · subtle</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#4BC79A"></div><div style="font-size:12px;font-weight:500">Success</div><div style="font:11px 'Geist Mono';color:#71858F">#4BC79A</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#E8B65D"></div><div style="font-size:12px;font-weight:500">Warning</div><div style="font:11px 'Geist Mono';color:#71858F">#E8B65D</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:10px;background:#E87878"></div><div style="font-size:12px;font-weight:500">Error</div><div style="font:11px 'Geist Mono';color:#71858F">#E87878</div></div>
+      </div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F;margin-top:12px">Pipeline stages</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#A7B6BD;background:rgba(167,182,189,0.12)"><span style="width:6px;height:6px;border-radius:50%;background:#A7B6BD"></span>Prospect</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#8DB8E0;background:rgba(141,184,224,0.13)"><span style="width:6px;height:6px;border-radius:50%;background:#8DB8E0"></span>Contacted</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#E8B65D;background:rgba(232,182,93,0.13)"><span style="width:6px;height:6px;border-radius:50%;background:#E8B65D"></span>Qualified</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#B9A3F0;background:rgba(185,163,240,0.13)"><span style="width:6px;height:6px;border-radius:50%;background:#B9A3F0"></span>Demo scheduled</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#74E0BC;background:rgba(116,224,188,0.12)"><span style="width:6px;height:6px;border-radius:50%;background:#74E0BC"></span>Proposal sent</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#4BC79A;background:rgba(75,199,154,0.14)"><span style="width:6px;height:6px;border-radius:50%;background:#4BC79A"></span>Won</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#E87878;background:rgba(232,120,120,0.13)"><span style="width:6px;height:6px;border-radius:50%;background:#E87878"></span>Lost</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Type · Geist</div>
+      <div style="display:flex;flex-direction:column;border:1px solid #30424B;border-radius:12px;overflow:hidden">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #30424B"><span style="font-size:28px;font-weight:600;letter-spacing:-0.025em">Page title</span><span style="font:11px 'Geist Mono';color:#71858F">28/34 · 600 · -2.5%</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #30424B"><span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Section heading</span><span style="font:11px 'Geist Mono';color:#71858F">17/22 · 600</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #30424B"><span style="font-size:15px;font-weight:600">Business name</span><span style="font:11px 'Geist Mono';color:#71858F">15/20 · 600</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #30424B"><span style="font-size:14px;color:#A7B6BD">Body text for notes and descriptions</span><span style="font:11px 'Geist Mono';color:#71858F">14/20 · 400</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #30424B"><span style="font-size:12px;font-weight:500;color:#A7B6BD">Label</span><span style="font:11px 'Geist Mono';color:#71858F">12/16 · 500</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #30424B"><span style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Overline / caption</span><span style="font:11px 'Geist Mono';color:#71858F">11/14 · 600 · +8%</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px"><span style="font-size:26px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">$38,400</span><span style="font:11px 'Geist Mono';color:#71858F">Metric 26 · 600 · tnum</span></div>
+      </div>
+      <div style="font:12px/1.6 'Geist Mono';color:#71858F">radius: sm 8 · md 10 · lg 12 · xl 14 · sheet 20<br>space: 4 · 8 · 12 · 16 · 20 · 24 · 32<br>touch target ≥ 44 · icons Lucide 1.75 stroke</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Buttons · states</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+        <div style="height:44px;border-radius:10px;background:#74E0BC;color:#0B1A15;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center">Primary</div>
+        <div style="height:44px;border-radius:10px;background:#53CDA6;color:#0B1A15;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center">Hover / pressed</div>
+        <div style="height:44px;border-radius:10px;background:#74E0BC;color:#0B1A15;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;outline:2px solid #74E0BC;outline-offset:2px">Focus</div>
+        <div style="height:44px;border-radius:10px;background:#74E0BC;color:#0B1A15;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(11,26,21,0.3);border-top-color:#0B1A15;box-sizing:border-box"></span>Saving</div>
+        <div style="height:44px;border-radius:10px;background:#22323B;border:1px solid #30424B;color:#F5F7F8;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center">Secondary</div>
+        <div style="height:44px;border-radius:10px;color:#A7B6BD;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;border:1px dashed #30424B">Ghost</div>
+        <div style="height:44px;border-radius:10px;background:#22323B;color:#71858F;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0.5">Disabled</div>
+        <div style="height:44px;border-radius:10px;background:rgba(232,120,120,0.12);color:#E87878;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center">Destructive</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Inputs · chips</div>
+      <div style="height:44px;border-radius:10px;background:#18252D;border:1px solid #30424B;display:flex;align-items:center;gap:8px;padding:0 12px;color:#71858F;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Search businesses</div>
+      <div style="height:44px;border-radius:10px;background:#18252D;border:1px solid #74E0BC;box-shadow:0 0 0 3px rgba(116,224,188,0.15);display:flex;align-items:center;padding:0 12px;font-size:14px">Tinted Edge<span style="width:1.5px;height:18px;background:#74E0BC;margin-left:1px"></span></div>
+      <div style="display:flex;flex-direction:column;gap:5px"><div style="height:44px;border-radius:10px;background:#18252D;border:1px solid #E87878;display:flex;align-items:center;padding:0 12px;font-size:14px">(703) 555-01</div><div style="font-size:12px;color:#E87878">Enter a 10-digit phone number</div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span style="height:32px;padding:0 12px;border-radius:8px;background:#F5F7F8;color:#101820;font-size:13px;font-weight:500;display:flex;align-items:center">Selected</span>
+        <span style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">Default</span>
+        <span style="height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;background:#22323B;color:#F5F7F8;font-size:13px;font-weight:500;display:flex;align-items:center">Hover</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Indicators</div>
+      <div style="display:flex;gap:20px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <div style="display:flex;gap:2px;align-items:flex-end;height:12px"><span style="width:3px;height:5px;border-radius:1px;background:#F5F7F8"></span><span style="width:3px;height:8px;border-radius:1px;background:#F5F7F8"></span><span style="width:3px;height:12px;border-radius:1px;background:#F5F7F8"></span></div><span style="font-size:11px;color:#71858F">High</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <div style="display:flex;gap:2px;align-items:flex-end;height:12px"><span style="width:3px;height:5px;border-radius:1px;background:#F5F7F8"></span><span style="width:3px;height:8px;border-radius:1px;background:#F5F7F8"></span><span style="width:3px;height:12px;border-radius:1px;background:#30424B"></span></div><span style="font-size:11px;color:#71858F">Medium</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <div style="display:flex;gap:2px;align-items:flex-end;height:12px"><span style="width:3px;height:5px;border-radius:1px;background:#F5F7F8"></span><span style="width:3px;height:8px;border-radius:1px;background:#30424B"></span><span style="width:3px;height:12px;border-radius:1px;background:#30424B"></span></div><span style="font-size:11px;color:#71858F">Low</span></div>
+        <div style="width:1px;height:36px;background:#30424B"></div>
+        <span style="font:500 12px 'Geist Mono';padding:3px 7px;border-radius:6px;background:rgba(232,120,120,0.13);color:#E87878">No site</span>
+        <span style="font:500 12px 'Geist Mono';padding:3px 7px;border-radius:6px;background:rgba(232,182,93,0.13);color:#E8B65D">42</span>
+        <span style="font:500 12px 'Geist Mono';padding:3px 7px;border-radius:6px;background:rgba(167,182,189,0.12);color:#A7B6BD">64</span>
+        <span style="font:500 12px 'Geist Mono';padding:3px 7px;border-radius:6px;background:rgba(75,199,154,0.14);color:#4BC79A">81</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#22323B;border:1px solid #30424B;box-shadow:0 8px 24px rgba(0,0,0,0.35)">
+        <div style="width:22px;height:22px;border-radius:50%;background:#74E0BC;color:#0B1A15;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+        <div style="flex:1;font-size:13px;font-weight:500">Visit logged · follow-up Thu</div><div style="font-size:13px;font-weight:600;color:#74E0BC">Undo</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid #30424B">
+        <div style="width:36px;height:36px;border-radius:8px;background:#22323B"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:7px"><div style="height:10px;width:62%;border-radius:4px;background:#22323B"></div><div style="height:8px;width:40%;border-radius:4px;background:#1D2B33"></div></div>
+        <span style="font-size:11px;color:#71858F">Skeleton</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Metric card</div>
+      <div style="background:#18252D;border:1px solid #30424B;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12px;font-weight:500;color:#A7B6BD">Open pipeline</div>
+        <div style="font-size:26px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">$38,400</div>
+        <div style="font-size:12px;color:#71858F"><span style="color:#4BC79A">+$4.8k</span> this week · 9 deals</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Business row</div>
+      <div style="background:#18252D;border:1px solid #30424B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:15px;font-weight:600;flex:1">Tinted Edge Window Film</span><span style="font:500 12px 'Geist Mono';padding:2px 6px;border-radius:6px;background:rgba(232,182,93,0.13);color:#E8B65D">42</span></div>
+        <div style="font-size:13px;color:#A7B6BD">Window tinting · W Broad St · 0.5 mi</div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;padding:2px 7px 2px 6px;border-radius:6px;color:#E8B65D;background:rgba(232,182,93,0.13)"><span style="width:5px;height:5px;border-radius:50%;background:#E8B65D"></span>Qualified</span><span style="font-size:12px;color:#71858F">Visited 2d ago</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Empty state</div>
+      <div style="border:1px dashed #30424B;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+        <div style="width:40px;height:40px;border-radius:10px;background:#18252D;border:1px solid #30424B;display:flex;align-items:center;justify-content:center;color:#A7B6BD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg></div>
+        <div style="font-size:14px;font-weight:600">No route planned</div>
+        <div style="font-size:13px;color:#A7B6BD;max-width:240px">Pick businesses on the map to build today's route.</div>
+        <div style="font-size:13px;font-weight:600;color:#74E0BC;margin-top:2px">Open map</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Implementation · Tailwind + shadcn/ui</div>
+    <div style="font:12px/1.7 'Geist Mono';color:#A7B6BD;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 24px">
+      <span>--background #101820 → bg-background</span><span>--card #18252D → bg-card</span><span>--popover #22323B → bg-popover</span>
+      <span>--primary #74E0BC → bg-primary</span><span>--border #30424B → border-border</span><span>--muted-foreground #A7B6BD</span>
+      <span>--radius 12px → rounded-lg</span><span>Sheet → shadcn Drawer (vaul)</span><span>Toast → Sonner, 4s, undo action</span>
+    </div>
+  </div>
+</div></div>
+
+<!-- ============ 1b DASHBOARD ============ -->
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Dashboard · Start Prospecting opens the map (<a class="dv-oid" href="#1c">1c</a>)</div>
+<div class="dv-card" style="width:390px;height:844px;border-radius:48px;border:1px solid #30424B;background:#101820;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+  <div style="height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:16px;font-weight:600"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="display:flex;gap:1.5px;align-items:flex-end"><span style="width:3px;height:4px;background:#F5F7F8;border-radius:1px"></span><span style="width:3px;height:6px;background:#F5F7F8;border-radius:1px"></span><span style="width:3px;height:8px;background:#F5F7F8;border-radius:1px"></span><span style="width:3px;height:10px;background:#F5F7F8;border-radius:1px"></span></span><span style="width:24px;height:11px;border:1px solid #A7B6BD;border-radius:3px;padding:1px;box-sizing:border-box"><span style="display:block;width:70%;height:100%;background:#F5F7F8;border-radius:1px"></span></span></span></div>
+  <div style="padding:8px 20px 0;display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:13px;color:#71858F">Monday, Nov 23</div>
+        <div style="font-size:28px;font-weight:600;letter-spacing:-0.025em;line-height:1.15">Morning, Jordan</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:13px;color:#A7B6BD;margin-top:2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>W Broad St corridor, Falls Church<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div>
+      </div>
+      <div style="width:40px;height:40px;border-radius:50%;background:#22323B;border:1px solid #30424B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#A7B6BD">JR</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="background:#18252D;border:1px solid #30424B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;font-weight:500;color:#A7B6BD">Visited today</div><div style="font-size:24px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">4<span style="color:#71858F;font-weight:500"> / 12</span></div><div style="height:3px;border-radius:2px;background:#22323B;margin-top:4px"><div style="width:33%;height:100%;border-radius:2px;background:#74E0BC"></div></div></div>
+      <div style="background:#18252D;border:1px solid #30424B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;font-weight:500;color:#A7B6BD">Follow-ups due</div><div style="font-size:24px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">6</div><div style="font-size:12px;color:#71858F"><span style="color:#E8B65D">2 overdue</span> · 4 today</div></div>
+      <div style="background:#18252D;border:1px solid #30424B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;font-weight:500;color:#A7B6BD">Open pipeline</div><div style="font-size:24px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">$38.4k</div><div style="font-size:12px;color:#71858F">9 deals</div></div>
+      <div style="background:#18252D;border:1px solid #30424B;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;font-weight:500;color:#A7B6BD">MRR</div><div style="font-size:24px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:#74E0BC">$2,150</div><div style="font-size:12px;color:#71858F"><span style="color:#4BC79A">+$300</span> this month</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#71858F;margin:-6px 2px 0"><span>142 prospects remaining in territory</span><span style="color:#A7B6BD">Details</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Today's route</span><span style="font-size:13px;color:#A7B6BD">Edit</span></div>
+      <div style="border:1px solid #30424B;border-radius:12px;overflow:hidden;background:#18252D">
+        <div style="height:112px;position:relative;background:#0E151B;overflow:hidden">
+          <svg width="350" height="112" viewBox="0 0 350 112" style="position:absolute;inset:0"><path d="M-10 100 L360 10" stroke="#22323B" stroke-width="9"></path><path d="M200 -5 L170 120" stroke="#1C2A32" stroke-width="6"></path><path d="M-10 40 H360 M-10 75 H360 M80 -5 V120 M280 -5 V120" stroke="#17232A" stroke-width="2"></path><path d="M40 88 L95 74 L150 62 L188 52 L232 41 L300 25" stroke="#74E0BC" stroke-width="2" stroke-dasharray="4 4" fill="none"></path></svg>
+          <span style="position:absolute;left:34px;top:82px;width:12px;height:12px;border-radius:50%;background:#4BC79A;border:2px solid #0E151B"></span>
+          <span style="position:absolute;left:89px;top:68px;width:12px;height:12px;border-radius:50%;background:#4BC79A;border:2px solid #0E151B"></span>
+          <span style="position:absolute;left:144px;top:56px;width:12px;height:12px;border-radius:50%;background:#4BC79A;border:2px solid #0E151B"></span>
+          <span style="position:absolute;left:179px;top:43px;width:18px;height:18px;border-radius:50%;background:#101820;border:2px solid #74E0BC;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#74E0BC;box-sizing:border-box">5</span>
+          <span style="position:absolute;left:226px;top:35px;width:12px;height:12px;border-radius:50%;background:#71858F;border:2px solid #0E151B"></span>
+          <span style="position:absolute;left:294px;top:19px;width:12px;height:12px;border-radius:50%;background:#71858F;border:2px solid #0E151B"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;font-size:13px;color:#A7B6BD"><span style="color:#F5F7F8;font-weight:500">12 stops</span><span>3.4 mi walking</span><span>~4h left</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Next up</span><span style="font-size:13px;color:#A7B6BD">All 8</span></div>
+      <sc-for list="{{ nextUp }}" as="s" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #1F2E36">
+          <span style="width:26px;height:26px;border-radius:8px;background:#22323B;font:500 12px 'Geist Mono';display:flex;align-items:center;justify-content:center;color:#A7B6BD;flex:none">{{ s.n }}</span>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{ s.name }}</span><span style="font-size:12.5px;color:#71858F">{{ s.meta }}</span></div>
+          <span style="font:500 12px 'Geist Mono';color:#A7B6BD">{{ s.dist }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:100px;height:52px;border-radius:14px;background:#74E0BC;color:#0B1A15;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;box-shadow:0 10px 30px rgba(116,224,188,0.18),0 4px 12px rgba(0,0,0,0.4)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Start Prospecting</div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(16,24,32,0.94);backdrop-filter:blur(16px);border-top:1px solid #22323B;border-radius:0 0 48px 48px;display:flex;padding:8px 8px 0;box-sizing:border-box">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#74E0BC;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Home</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg>Map</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4M10 10h4M10 14h4M10 18h4"></path></svg>Prospects</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 7v7M12 7v4M16 7v9"></path></svg>Pipeline</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500;position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>Tasks<span style="position:absolute;top:-2px;left:50%;margin-left:6px;min-width:16px;height:16px;border-radius:8px;background:#22323B;border:1px solid #30424B;font-size:10px;font-weight:600;color:#F5F7F8;display:flex;align-items:center;justify-content:center;box-sizing:border-box">6</span></div>
+  </div>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#F5F7F8"></div>
+</div></div>
+
+<!-- ============ 1c TERRITORY MAP ============ -->
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Territory map · pin selected, sheet at half height → View Business (<a class="dv-oid" href="#1d">1d</a>)</div>
+<div class="dv-card" style="width:390px;height:844px;border-radius:48px;border:1px solid #30424B;background:#0E151B;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0">
+    <rect width="390" height="844" fill="#0E151B"></rect>
+    <path d="M14 360 L118 352 L126 452 L22 470 Z" fill="#13241E"></path>
+    <path d="M250 560 L340 548 L360 640 L262 650 Z" fill="#13241E"></path>
+    <path d="M-10 300 C60 320 90 380 70 470 S110 600 60 760" stroke="#14303B" stroke-width="7" fill="none"></path>
+    <g stroke="#162129" stroke-width="2.5"><path d="M-10 250 H400"></path><path d="M-10 330 H400"></path><path d="M-10 410 H400"></path><path d="M-10 500 H400"></path><path d="M-10 590 H400"></path><path d="M-10 680 H400"></path><path d="M60 0 V844"></path><path d="M140 0 V844"></path><path d="M300 0 V844"></path><path d="M360 0 V844"></path></g>
+    <path d="M232 -10 L178 860" stroke="#1E2C35" stroke-width="10"></path>
+    <path d="M-10 640 L410 250" stroke="#24353F" stroke-width="14"></path>
+    <path d="M-10 190 L410 120" stroke="#1E2C35" stroke-width="10"></path>
+    <text x="250" y="342" fill="#4A5D67" font-size="9" font-family="Geist" font-weight="600" letter-spacing="1.5" transform="rotate(-43 250 342)">W BROAD ST</text>
+    <text x="205" y="560" fill="#4A5D67" font-size="9" font-family="Geist" font-weight="600" letter-spacing="1.5" transform="rotate(-86 205 560)">N WASHINGTON ST</text>
+    <text x="40" y="176" fill="#4A5D67" font-size="9" font-family="Geist" font-weight="600" letter-spacing="1.5" transform="rotate(-9.5 40 176)">LEE HWY</text>
+    <text x="30" y="420" fill="#3C5A4E" font-size="9" font-family="Geist" font-weight="500">Cherry Hill Park</text>
+    <path d="M96 470 L150 425 L196 388 L238 352 L290 300" stroke="#74E0BC" stroke-width="2.5" stroke-dasharray="5 5" fill="none"></path>
+  </svg>
+  <span style="position:absolute;left:90px;top:464px;width:14px;height:14px;border-radius:50%;background:#4BC79A;border:2px solid #0E151B"></span>
+  <span style="position:absolute;left:143px;top:418px;width:14px;height:14px;border-radius:50%;background:#E8B65D;border:2px solid #0E151B"></span>
+  <span style="position:absolute;left:231px;top:345px;width:14px;height:14px;border-radius:50%;background:#B9A3F0;border:2px solid #0E151B"></span>
+  <span style="position:absolute;left:283px;top:293px;width:14px;height:14px;border-radius:50%;background:#8DB8E0;border:2px solid #0E151B"></span>
+  <span style="position:absolute;left:312px;top:220px;width:14px;height:14px;border-radius:50%;background:#A7B6BD;border:2px solid #0E151B"></span>
+  <span style="position:absolute;left:70px;top:270px;width:14px;height:14px;border-radius:50%;background:#A7B6BD;border:2px solid #0E151B"></span>
+  <span style="position:absolute;left:330px;top:400px;width:14px;height:14px;border-radius:50%;background:#A7B6BD;border:2px solid #0E151B;opacity:0.55"></span>
+  <span style="position:absolute;left:26px;top:228px;width:14px;height:14px;border-radius:50%;background:#74E0BC;border:2px solid #0E151B"></span>
+  <span style="position:absolute;left:250px;top:430px;width:14px;height:14px;border-radius:50%;background:#A7B6BD;border:2px solid #0E151B;opacity:0.55"></span>
+  <span style="position:absolute;left:150px;top:300px;width:38px;height:38px;border-radius:50%;background:rgba(141,184,224,0.16)"></span>
+  <span style="position:absolute;left:161px;top:311px;width:16px;height:16px;border-radius:50%;background:#F5F7F8;border:3px solid #8DB8E0;box-sizing:border-box"></span>
+  <div style="position:absolute;left:180px;top:352px;display:flex;flex-direction:column;align-items:center;gap:4px">
+    <div style="background:#22323B;border:1px solid #30424B;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,0.45)">Broad St Auto Spa <span style="color:#71858F;font-weight:500">· 0.3 mi</span></div>
+    <span style="width:24px;height:24px;border-radius:50%;background:#A7B6BD;border:3px solid #F5F7F8;box-sizing:border-box;box-shadow:0 0 0 6px rgba(245,247,248,0.12)"></span>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:0;padding:47px 16px 0;display:flex;flex-direction:column;gap:10px;background:linear-gradient(#0E151B 70%,rgba(14,21,27,0))">
+    <div style="position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:16px;font-weight:600"><span>9:41</span><span style="width:24px;height:11px;border:1px solid #A7B6BD;border-radius:3px;padding:1px;box-sizing:border-box"><span style="display:block;width:70%;height:100%;background:#F5F7F8;border-radius:1px"></span></span></div>
+    <div style="display:flex;gap:8px">
+      <div style="flex:1;height:44px;border-radius:12px;background:#18252D;border:1px solid #30424B;display:flex;align-items:center;gap:8px;padding:0 12px;color:#71858F;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,0.35)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Business or address</div>
+      <div style="width:44px;height:44px;border-radius:12px;background:#18252D;border:1px solid #30424B;display:flex;align-items:center;justify-content:center;color:#A7B6BD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"></path></svg></div>
+    </div>
+    <div style="display:flex;gap:6px;overflow:hidden">
+      <span style="flex:none;height:32px;padding:0 10px;border-radius:8px;background:#22323B;border:1px solid #30424B;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px">Unvisited<span style="width:26px;height:16px;border-radius:8px;background:#74E0BC;position:relative"><span style="position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#0B1A15"></span></span></span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;background:#F5F7F8;color:#101820;font-size:13px;font-weight:500;display:flex;align-items:center">All</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;background:#18252D;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">Auto</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;background:#18252D;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">Barbers</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;background:#18252D;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">Salons</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;background:#18252D;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">Landscaping</span>
+    </div>
+  </div>
+  <div style="position:absolute;right:16px;top:440px;display:flex;flex-direction:column;border-radius:12px;background:#18252D;border:1px solid #30424B;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.35)">
+    <div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#74E0BC;border-bottom:1px solid #30424B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg></div>
+    <div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#A7B6BD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12"></line><line x1="19" x2="22" y1="12" y2="12"></line><line x1="12" x2="12" y1="2" y2="5"></line><line x1="12" x2="12" y1="19" y2="22"></line><circle cx="12" cy="12" r="7"></circle></svg></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:356px;background:#18252D;border-top:1px solid #30424B;border-radius:20px 20px 48px 48px;box-shadow:0 -12px 40px rgba(0,0,0,0.45);padding:8px 20px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <div style="width:36px;height:5px;border-radius:3px;background:#30424B;align-self:center"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:20px;font-weight:600;letter-spacing:-0.015em">Broad St Auto Spa</div><div style="font-size:13px;color:#A7B6BD">Auto detailing · 1047 W Broad St · 0.3 mi</div></div>
+      <div style="width:32px;height:32px;border-radius:50%;background:#22323B;display:flex;align-items:center;justify-content:center;color:#A7B6BD;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:3px 8px 3px 7px;border-radius:6px;color:#A7B6BD;background:rgba(167,182,189,0.12)"><span style="width:6px;height:6px;border-radius:50%;background:#A7B6BD"></span>Prospect</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 8px;border-radius:6px;background:#22323B;color:#F5F7F8"><span style="display:flex;gap:1.5px;align-items:flex-end;height:10px"><span style="width:2.5px;height:4px;background:#F5F7F8;border-radius:1px"></span><span style="width:2.5px;height:7px;background:#F5F7F8;border-radius:1px"></span><span style="width:2.5px;height:10px;background:#F5F7F8;border-radius:1px"></span></span>High</span>
+      <span style="font:500 12px 'Geist Mono';padding:3px 7px;border-radius:6px;background:rgba(232,120,120,0.13);color:#E87878">No website</span>
+      <span style="font-size:12px;color:#71858F">Not visited</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px">
+      <div style="grid-column:1 / -1;height:48px;border-radius:12px;background:#74E0BC;color:#0B1A15;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg>Add to Route · stop 6</div>
+      <div style="height:44px;border-radius:12px;background:#22323B;border:1px solid #30424B;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M10 6h4M10 10h4M10 14h4"></path></svg>View Business</div>
+      <div style="height:44px;border-radius:12px;background:#22323B;border:1px solid #30424B;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Navigate · 6 min</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;font-size:11.5px;color:#71858F;padding-top:4px">
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#A7B6BD"></span>Prospect</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#8DB8E0"></span>Contacted</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#E8B65D"></span>Qualified</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#74E0BC"></span>Proposal</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#4BC79A"></span>Won</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:84px;background:#18252D;border-top:1px solid #22323B;border-radius:0 0 48px 48px;display:flex;padding:8px 8px 0;box-sizing:border-box">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Home</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#74E0BC;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg>Map</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4M10 10h4M10 14h4M10 18h4"></path></svg>Prospects</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 7v7M12 7v4M16 7v9"></path></svg>Pipeline</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>Tasks</div>
+  </div>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#F5F7F8"></div>
+</div></div>
+
+<!-- ============ 1d BUSINESS PROFILE ============ -->
+<div class="dv-opt" id="1d"><div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Business profile · full scroll · Log Visit opens <a class="dv-oid" href="#1e">1e</a></div>
+<div class="dv-card" style="width:390px;border-radius:48px;border:1px solid #30424B;background:#101820;position:relative;padding-bottom:110px;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+  <div style="height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:16px;font-weight:600"><span>9:41</span><span style="width:24px;height:11px;border:1px solid #A7B6BD;border-radius:3px;padding:1px;box-sizing:border-box"><span style="display:block;width:70%;height:100%;background:#F5F7F8;border-radius:1px"></span></span></div>
+  <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+    <div style="display:flex;align-items:center;gap:2px;color:#A7B6BD;font-size:15px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Map</div>
+    <div style="width:36px;height:36px;border-radius:50%;background:#18252D;display:flex;align-items:center;justify-content:center;color:#A7B6BD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="0.5"></circle><circle cx="12" cy="12" r="0.5"></circle><circle cx="19" cy="12" r="0.5"></circle></svg></div>
+  </div>
+  <div style="padding:6px 20px 0;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.15">Tinted Edge Window Film</div>
+      <div style="font-size:14px;color:#A7B6BD">Window tinting · 1120 W Broad St, Falls Church, VA</div>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:2px">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:3px 9px 3px 7px;border-radius:6px;color:#E8B65D;background:rgba(232,182,93,0.13)"><span style="width:6px;height:6px;border-radius:50%;background:#E8B65D"></span>Qualified<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 8px;border-radius:6px;background:#22323B"><span style="display:flex;gap:1.5px;align-items:flex-end;height:10px"><span style="width:2.5px;height:4px;background:#F5F7F8;border-radius:1px"></span><span style="width:2.5px;height:7px;background:#F5F7F8;border-radius:1px"></span><span style="width:2.5px;height:10px;background:#F5F7F8;border-radius:1px"></span></span>High priority</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div style="height:64px;border-radius:12px;background:#18252D;border:1px solid #30424B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:500;color:#F5F7F8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Call</div>
+      <div style="height:64px;border-radius:12px;background:#18252D;border:1px solid #30424B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:500;color:#F5F7F8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Website</div>
+      <div style="height:64px;border-radius:12px;background:#18252D;border:1px solid #30424B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:500;color:#F5F7F8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</div>
+      <div style="height:64px;border-radius:12px;background:#74E0BC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;color:#0B1A15"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>Log Visit</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#18252D;border:1px solid #30424B">
+      <div style="width:6px;height:6px;border-radius:50%;background:#E8B65D;flex:none"></div>
+      <div style="flex:1;font-size:13.5px;line-height:1.4"><span style="font-weight:600">Send proposal</span> <span style="color:#A7B6BD">· due Wed, Nov 25</span></div>
+      <div style="font-size:13px;font-weight:600;color:#74E0BC">Done</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Website assessment</span><span style="font-size:12px;color:#71858F">Draft · by you, Nov 21</span></div>
+      <div style="border:1px solid #30424B;border-radius:14px;background:#18252D;overflow:hidden">
+        <div style="display:flex;gap:14px;padding:14px;align-items:center">
+          <div style="position:relative;width:64px;height:64px;flex:none">
+            <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#22323B" stroke-width="5"></circle><circle cx="32" cy="32" r="27" fill="none" stroke="#E8B65D" stroke-width="5" stroke-linecap="round" stroke-dasharray="71 170" transform="rotate(-90 32 32)"></circle></svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.02em">42</span><span style="font-size:9.5px;color:#71858F;margin-top:-2px">/ 100</span></div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600">Needs a rebuild</div><div style="font-size:13px;color:#A7B6BD;line-height:1.4">tintededge-example.com · template site, last updated 2019</div></div>
+        </div>
+        <div style="height:120px;margin:0 14px;border-radius:10px;border:1px solid #30424B;background:repeating-linear-gradient(135deg,#1A2830 0 8px,#1D2C34 8px 16px);display:flex;align-items:center;justify-content:center;font:500 11px 'Geist Mono';color:#71858F">homepage screenshot</div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:9px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F">Problems · 4</div>
+          <div style="display:flex;gap:9px;font-size:13.5px;align-items:flex-start"><span style="color:#E87878;margin-top:1px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span>Not mobile-friendly; text overflows on phones</div>
+          <div style="display:flex;gap:9px;font-size:13.5px;align-items:flex-start"><span style="color:#E87878;margin-top:1px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span>No online quote or booking form</div>
+          <div style="display:flex;gap:9px;font-size:13.5px;align-items:flex-start"><span style="color:#E8B65D;margin-top:1px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span>Homepage loads in ~6s on 4G</div>
+          <div style="font-size:13px;color:#71858F;padding-left:24px">+1 more</div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#71858F;margin-top:6px">Recommended</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="font-size:12.5px;padding:5px 9px;border-radius:7px;background:#22323B">Responsive rebuild</span>
+            <span style="font-size:12.5px;padding:5px 9px;border-radius:7px;background:#22323B">Quote request form</span>
+            <span style="font-size:12.5px;padding:5px 9px;border-radius:7px;background:#22323B">Google Business sync</span>
+            <span style="font-size:12.5px;padding:5px 9px;border-radius:7px;background:#22323B">Hosting + care plan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Sales</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #30424B;border-radius:14px;background:#18252D">
+        <div style="padding:12px 14px;border-right:1px solid #30424B;border-bottom:1px solid #30424B;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#A7B6BD">Project value</span><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">$4,800</span></div>
+        <div style="padding:12px 14px;border-bottom:1px solid #30424B;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#A7B6BD">Recurring</span><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">$150<span style="font-size:13px;color:#71858F;font-weight:500">/mo</span></span></div>
+        <div style="padding:12px 14px;border-right:1px solid #30424B;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#A7B6BD">Active deals</span><span style="font-size:14px;font-weight:500">1 · Website rebuild</span></div>
+        <div style="padding:12px 14px;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#A7B6BD">Proposal</span><span style="font-size:14px;font-weight:500;color:#E8B65D">Not sent</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Contacts</span><span style="font-size:13px;color:#A7B6BD">Add</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #30424B;border-radius:14px;background:#18252D">
+        <div style="width:40px;height:40px;border-radius:50%;background:#22323B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#A7B6BD;flex:none">DM</div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Dana Morales</span><span style="font-size:12.5px;color:#A7B6BD">Owner · decision-maker</span><span style="font-size:12.5px;color:#71858F">dana@tintededge-example.com</span></div>
+        <div style="width:40px;height:40px;border-radius:10px;background:#22323B;display:flex;align-items:center;justify-content:center;color:#F5F7F8"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></div>
+        <div style="width:40px;height:40px;border-radius:10px;background:#22323B;display:flex;align-items:center;justify-content:center;color:#F5F7F8"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Activity</span><span style="font-size:13px;color:#A7B6BD">All · 6</span></div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="4">
+          <div style="display:flex;gap:12px">
+            <div style="display:flex;flex-direction:column;align-items:center;width:28px;flex:none"><span style="width:28px;height:28px;border-radius:8px;background:#18252D;border:1px solid #30424B;display:flex;align-items:center;justify-content:center;font:600 10px 'Geist Mono';color:{{ t.color }};box-sizing:border-box">{{ t.glyph }}</span><span style="flex:1;width:1px;background:#30424B;min-height:12px"></span></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:3px;padding:4px 0 16px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:500">{{ t.title }}</span><span style="font-size:12px;color:#71858F;flex:none">{{ t.when }}</span></div><span style="font-size:13px;color:#A7B6BD;line-height:1.45">{{ t.body }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:84px;background:#101820;border-top:1px solid #22323B;border-radius:0 0 48px 48px;display:flex;padding:8px 8px 0;box-sizing:border-box">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Home</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#74E0BC;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg>Map</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4M10 10h4M10 14h4M10 18h4"></path></svg>Prospects</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 7v7M12 7v4M16 7v9"></path></svg>Pipeline</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>Tasks</div>
+  </div>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#F5F7F8"></div>
+</div></div>
+
+<!-- ============ 1e QUICK VISIT LOGGER ============ -->
+<div class="dv-opt" id="1e"><div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Quick visit logger · bottom sheet, every control inside thumb reach</div>
+<div class="dv-card" style="width:390px;height:844px;border-radius:48px;border:1px solid #30424B;background:#101820;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+  <div style="height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:16px;font-weight:600;color:#71858F"><span>9:41</span></div>
+  <div style="padding:52px 20px 0;opacity:0.35"><div style="font-size:26px;font-weight:600;letter-spacing:-0.025em">Tinted Edge Window Film</div><div style="font-size:14px;color:#A7B6BD;margin-top:8px">Window tinting · 1120 W Broad St</div></div>
+  <div style="position:absolute;inset:0;background:rgba(6,10,13,0.55);border-radius:48px"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;top:128px;background:#18252D;border-top:1px solid #30424B;border-radius:20px 20px 48px 48px;padding:8px 20px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <div style="width:36px;height:5px;border-radius:3px;background:#30424B;align-self:center"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:-6px">
+      <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:19px;font-weight:600;letter-spacing:-0.015em">Log visit</div><div style="font-size:13px;color:#A7B6BD">Tinted Edge · now, 10:42 AM · on site</div></div>
+      <div style="font-size:15px;color:#A7B6BD;padding-top:2px">Cancel</div>
+    </div>
+    <div style="display:flex;background:#101820;border:1px solid #30424B;border-radius:10px;padding:3px;gap:3px">
+      <span style="flex:1;height:34px;border-radius:7px;background:#22323B;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center">Visit</span>
+      <span style="flex:1;height:34px;border-radius:7px;font-size:13.5px;font-weight:500;color:#A7B6BD;display:flex;align-items:center;justify-content:center">Call</span>
+      <span style="flex:1;height:34px;border-radius:7px;font-size:13.5px;font-weight:500;color:#A7B6BD;display:flex;align-items:center;justify-content:center">Email</span>
+      <span style="flex:1;height:34px;border-radius:7px;font-size:13.5px;font-weight:500;color:#A7B6BD;display:flex;align-items:center;justify-content:center">Note</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:12px;font-weight:500;color:#A7B6BD">Outcome</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="height:56px;border-radius:12px;border:1.5px solid #74E0BC;background:rgba(116,224,188,0.1);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px;font-weight:600;color:#F5F7F8;box-sizing:border-box"><span style="width:20px;height:20px;border-radius:50%;background:#74E0BC;color:#0B1A15;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>Interested</div>
+        <div style="height:56px;border-radius:12px;border:1px solid #30424B;background:#22323B;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;box-sizing:border-box">Qualified</div>
+        <div style="height:56px;border-radius:12px;border:1px solid #30424B;background:#22323B;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;box-sizing:border-box">Come back later</div>
+        <div style="height:56px;border-radius:12px;border:1px solid #30424B;background:#22323B;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;box-sizing:border-box">Owner unavailable</div>
+        <div style="grid-column:1 / -1;height:48px;border-radius:12px;border:1px solid #30424B;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;color:#A7B6BD;box-sizing:border-box">Not interested</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:12px;font-weight:500;color:#A7B6BD">Notes</div>
+      <div style="min-height:66px;border-radius:12px;background:#101820;border:1px solid #30424B;padding:10px 12px;font-size:14px;line-height:1.45;display:flex;gap:10px;box-sizing:border-box"><span style="flex:1">Dana wants quote requests from phone. Bring 2 tint-shop examples Wed.</span><span style="width:32px;height:32px;border-radius:8px;background:#22323B;display:flex;align-items:center;justify-content:center;color:#74E0BC;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg></span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:500;color:#A7B6BD">Stage</div><div style="height:44px;border-radius:10px;background:#22323B;border:1px solid #30424B;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;font-weight:500"><span style="display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#E8B65D"></span>Qualified</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#71858F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:500;color:#A7B6BD">Follow up</div><div style="height:44px;border-radius:10px;background:#22323B;border:1px solid #30424B;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;font-weight:500"><span>Wed, Nov 25</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#71858F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg></div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:-8px">
+      <span style="height:30px;padding:0 10px;border-radius:8px;border:1px solid #30424B;font-size:12.5px;color:#A7B6BD;display:flex;align-items:center">Tomorrow</span>
+      <span style="height:30px;padding:0 10px;border-radius:8px;background:#F5F7F8;color:#101820;font-size:12.5px;font-weight:500;display:flex;align-items:center">2 days</span>
+      <span style="height:30px;padding:0 10px;border-radius:8px;border:1px solid #30424B;font-size:12.5px;color:#A7B6BD;display:flex;align-items:center">1 week</span>
+      <span style="height:30px;padding:0 10px;border-radius:8px;border:1px solid #30424B;font-size:12.5px;color:#A7B6BD;display:flex;align-items:center">None</span>
+    </div>
+    <div style="position:absolute;left:20px;right:20px;bottom:34px;height:54px;border-radius:14px;background:#74E0BC;color:#0B1A15;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">Save visit<span style="font:500 12px 'Geist Mono';opacity:0.6">⌘↵</span></div>
+  </div>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#F5F7F8"></div>
+</div></div>
+
+<!-- ============ 1f PROSPECT DIRECTORY ============ -->
+<div class="dv-opt" id="1f"><div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Prospect directory · compact rows, filters, sort</div>
+<div class="dv-card" style="width:390px;height:844px;border-radius:48px;border:1px solid #30424B;background:#101820;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+  <div style="height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:16px;font-weight:600"><span>9:41</span><span style="width:24px;height:11px;border:1px solid #A7B6BD;border-radius:3px;padding:1px;box-sizing:border-box"><span style="display:block;width:70%;height:100%;background:#F5F7F8;border-radius:1px"></span></span></div>
+  <div style="padding:8px 20px 0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:28px;font-weight:600;letter-spacing:-0.025em">Prospects</span><span style="font:500 14px 'Geist Mono';color:#71858F">186</span></div>
+      <div style="width:40px;height:40px;border-radius:12px;background:#74E0BC;color:#0B1A15;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></div>
+    </div>
+    <div style="height:42px;border-radius:10px;background:#18252D;border:1px solid #30424B;display:flex;align-items:center;gap:8px;padding:0 12px;color:#71858F;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Search name, street, industry</div>
+    <div style="display:flex;gap:6px;overflow:hidden;margin-right:-20px">
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;background:#F5F7F8;color:#101820;font-size:13px;font-weight:500;display:flex;align-items:center">All</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">High priority</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">Not visited</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">No website</span>
+      <span style="flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid #30424B;color:#A7B6BD;font-size:13px;font-weight:500;display:flex;align-items:center">Auto</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#71858F"><span style="display:flex;align-items:center;gap:5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg>Nearest first</span><span>From your location</span></div>
+  </div>
+  <div style="padding:4px 20px 0;display:flex;flex-direction:column">
+    <sc-for list="{{ prospects }}" as="r" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:5px;padding:11px 0;border-bottom:1px solid #1F2E36">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:flex;gap:1.5px;align-items:flex-end;height:11px;flex:none"><span style="width:2.5px;height:4px;border-radius:1px;background:{{ r.p1 }}"></span><span style="width:2.5px;height:7px;border-radius:1px;background:{{ r.p2 }}"></span><span style="width:2.5px;height:11px;border-radius:1px;background:{{ r.p3 }}"></span></span>
+          <span style="font-size:15px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span>
+          <span style="font:500 11.5px 'Geist Mono';padding:2px 6px;border-radius:6px;color:{{ r.siteColor }};background:{{ r.siteBg }};flex:none">{{ r.site }}</span>
+        </div>
+        <div style="font-size:12.5px;color:#A7B6BD;padding-left:15px">{{ r.meta }}</div>
+        <div style="display:flex;align-items:center;gap:8px;padding-left:15px;font-size:12px">
+          <span style="display:inline-flex;align-items:center;gap:5px;font-weight:500;padding:1px 7px 1px 6px;border-radius:6px;color:{{ r.stageColor }};background:{{ r.stageBg }}"><span style="width:5px;height:5px;border-radius:50%;background:{{ r.stageColor }}"></span>{{ r.stage }}</span>
+          <span style="color:#71858F">{{ r.last }}</span>
+          <span style="margin-left:auto;color:#F5F7F8;font-weight:500">{{ r.next }}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(16,24,32,0.96);border-top:1px solid #22323B;border-radius:0 0 48px 48px;display:flex;padding:8px 8px 0;box-sizing:border-box">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Home</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg>Map</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#74E0BC;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4M10 10h4M10 14h4M10 18h4"></path></svg>Prospects</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 7v7M12 7v4M16 7v9"></path></svg>Pipeline</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#71858F;font-size:10.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>Tasks</div>
+  </div>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#F5F7F8"></div>
+</div></div>
+
+<!-- ============ 1g CSV IMPORT: MAP COLUMNS ============ -->
+<div class="dv-opt" id="1g"><div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>CSV import · step 3, map columns with validation</div>
+<div class="dv-card" style="width:390px;height:844px;border-radius:48px;border:1px solid #30424B;background:#101820;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+  <div style="height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:16px;font-weight:600"><span>9:41</span><span style="width:24px;height:11px;border:1px solid #A7B6BD;border-radius:3px;padding:1px;box-sizing:border-box"><span style="display:block;width:70%;height:100%;background:#F5F7F8;border-radius:1px"></span></span></div>
+  <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px"><span style="color:#A7B6BD"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size:15px;font-weight:600">Import businesses</span><span style="width:22px"></span></div>
+  <div style="padding:4px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center">
+        <span style="width:22px;height:22px;border-radius:50%;background:#74E0BC;color:#0B1A15;display:flex;align-items:center;justify-content:center;flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="flex:1;height:2px;background:#74E0BC"></span>
+        <span style="width:22px;height:22px;border-radius:50%;background:#74E0BC;color:#0B1A15;display:flex;align-items:center;justify-content:center;flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="flex:1;height:2px;background:#74E0BC"></span>
+        <span style="width:22px;height:22px;border-radius:50%;border:2px solid #74E0BC;color:#74E0BC;font:600 11px 'Geist Mono';display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box">3</span><span style="flex:1;height:2px;background:#30424B"></span>
+        <span style="width:22px;height:22px;border-radius:50%;border:1px solid #30424B;color:#71858F;font:500 11px 'Geist Mono';display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box">4</span><span style="flex:1;height:2px;background:#30424B"></span>
+        <span style="width:22px;height:22px;border-radius:50%;border:1px solid #30424B;color:#71858F;font:500 11px 'Geist Mono';display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box">5</span><span style="flex:1;height:2px;background:#30424B"></span>
+        <span style="width:22px;height:22px;border-radius:50%;border:1px solid #30424B;color:#71858F;font:500 11px 'Geist Mono';display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box">6</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#71858F"><span>Upload</span><span>Preview</span><span style="color:#F5F7F8;font-weight:500">Map</span><span>Dupes</span><span>Confirm</span><span>Done</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Map columns</div><div style="font-size:13.5px;color:#A7B6BD">falls-church-leads.csv · 214 rows · 9 columns. We matched 7 automatically.</div></div>
+    <div style="display:flex;flex-direction:column;border:1px solid #30424B;border-radius:14px;background:#18252D;overflow:hidden">
+      <sc-for list="{{ mapping }}" as="m" hint-placeholder-count="8">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 12px;height:40px;border-bottom:1px solid #22323B">
+          <span style="font:500 12.5px 'Geist Mono';color:#A7B6BD;width:96px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.csv }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71858F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+          <span style="flex:1;height:32px;border-radius:8px;border:1px solid {{ m.border }};background:#101820;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13.5px;color:{{ m.color }};font-weight:500">{{ m.field }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#71858F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+          <span style="width:16px;font-size:14px;color:{{ m.statusColor }};text-align:center;font-weight:700">{{ m.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:10px;padding:12px;border-radius:12px;background:rgba(232,182,93,0.08);border:1px solid rgba(232,182,93,0.3)">
+      <span style="color:#E8B65D;flex:none;margin-top:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span>
+      <div style="display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4"><span style="font-weight:600">12 rows have invalid phone numbers</span><span style="color:#A7B6BD">They'll import without a phone. <span style="color:#74E0BC;font-weight:500">Review rows</span></span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:20px;right:20px;bottom:34px;display:flex;gap:8px">
+    <div style="width:96px;height:52px;border-radius:14px;background:#22323B;border:1px solid #30424B;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;box-sizing:border-box">Back</div>
+    <div style="flex:1;height:52px;border-radius:14px;background:#74E0BC;color:#0B1A15;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center">Check duplicates</div>
+  </div>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#F5F7F8"></div>
+</div></div>
+
+<!-- ============ 1h CSV IMPORT: RESULTS ============ -->
+<div class="dv-opt" id="1h"><div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>CSV import · step 6, results with partial errors</div>
+<div class="dv-card" style="width:390px;height:844px;border-radius:48px;border:1px solid #30424B;background:#101820;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+  <div style="height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:16px;font-weight:600"><span>9:41</span><span style="width:24px;height:11px;border:1px solid #A7B6BD;border-radius:3px;padding:1px;box-sizing:border-box"><span style="display:block;width:70%;height:100%;background:#F5F7F8;border-radius:1px"></span></span></div>
+  <div style="height:44px;display:flex;align-items:center;justify-content:center;padding:0 16px"><span style="font-size:15px;font-weight:600">Import complete</span></div>
+  <div style="padding:56px 20px 0;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+      <div style="width:56px;height:56px;border-radius:16px;background:rgba(116,224,188,0.12);border:1px solid rgba(116,224,188,0.35);color:#74E0BC;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:36px;font-weight:600;letter-spacing:-0.035em;font-variant-numeric:tabular-nums">198</div><div style="font-size:16px;font-weight:500">businesses added to Falls Church</div><div style="font-size:13.5px;color:#A7B6BD">From falls-church-leads.csv · 214 rows</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;border:1px solid #30424B;border-radius:14px;background:#18252D">
+      <div style="display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid #22323B"><span style="width:8px;height:8px;border-radius:50%;background:#4BC79A"></span><span style="flex:1;font-size:14px">Imported as new prospects</span><span style="font:500 14px 'Geist Mono'">198</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid #22323B"><span style="width:8px;height:8px;border-radius:50%;background:#8DB8E0"></span><span style="flex:1;font-size:14px">Merged into existing records</span><span style="font:500 14px 'Geist Mono'">11</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px"><span style="width:8px;height:8px;border-radius:50%;background:#E87878"></span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">Skipped</span><span style="font-size:12.5px;color:#71858F">Missing name or address</span></div><span style="font:500 14px 'Geist Mono'">5</span></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:500;color:#74E0BC"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Download skipped rows (.csv)</div>
+  </div>
+  <div style="position:absolute;left:20px;right:20px;bottom:34px;display:flex;flex-direction:column;gap:8px">
+    <div style="height:52px;border-radius:14px;background:#74E0BC;color:#0B1A15;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon></svg>See them on the map</div>
+    <div style="height:48px;border-radius:14px;background:#22323B;border:1px solid #30424B;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;box-sizing:border-box">Go to prospects</div>
+  </div>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#F5F7F8"></div>
+</div></div>
+
+</div>
+<p class="dv-next">Try next: "make it clickable: <a class="dv-oid" href="#1b">1b</a> → <a class="dv-oid" href="#1c">1c</a> → <a class="dv-oid" href="#1d">1d</a> → <a class="dv-oid" href="#1e">1e</a>" · "add Pipeline, Tasks, Route Planner" · "show the light theme"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const stage = {
+      Prospect: '#A7B6BD', Contacted: '#8DB8E0', Qualified: '#E8B65D',
+      'Demo scheduled': '#B9A3F0', 'Proposal sent': '#74E0BC', Won: '#4BC79A', Lost: '#E87878'
+    };
+    const tint = (hex, a) => {
+      const n = parseInt(hex.slice(1), 16);
+      return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+    };
+    const site = s => {
+      if (s === 'No site') return '#E87878';
+      if (s === 'n/a') return '#71858F';
+      const v = +s; return v < 60 ? '#E8B65D' : v < 75 ? '#A7B6BD' : '#4BC79A';
+    };
+    const raw = [
+      ['Broad St Auto Spa', 'Auto detailing · W Broad St · 0.3 mi', 'No site', 3, 'Prospect', 'Not visited', 'Visit today'],
+      ['Tinted Edge Window Film', 'Window tinting · W Broad St · 0.5 mi', '42', 3, 'Qualified', 'Visited 2d ago', 'Proposal Wed'],
+      ['Maple & Vine Salon', 'Salon · N Maple Ave · 0.6 mi', '78', 1, 'Demo scheduled', 'Visited 1w ago', 'Demo Fri'],
+      ['Lee Hwy Barber Co.', 'Barbershop · Lee Hwy · 0.8 mi', 'n/a', 2, 'Prospect', 'Not visited', 'Visit'],
+      ['Oakridge Builders', 'General contractor · S Washington St · 0.9 mi', '55', 2, 'Proposal sent', 'Emailed yesterday', 'Check in Tue'],
+      ['Seven Corners Auto Repair', 'Auto repair · Arlington Blvd · 1.1 mi', '61', 2, 'Contacted', 'Called 5d ago', 'Follow up Thu'],
+      ['Greenway Lawn & Landscape', 'Landscaping · Annandale Rd · 1.4 mi', 'No site', 3, 'Contacted', 'Visited 3d ago', 'Back Mon']
+    ];
+    const prospects = raw.map(([name, meta, s, p, st, last, next]) => ({
+      name, meta, site: s === 'n/a' ? 'Not assessed' : s, siteColor: site(s), siteBg: tint(site(s), 0.13),
+      p1: '#F5F7F8', p2: p >= 2 ? '#F5F7F8' : '#30424B', p3: p >= 3 ? '#F5F7F8' : '#30424B',
+      stage: st, stageColor: stage[st], stageBg: tint(stage[st], 0.13), last, next
+    }));
+    const ok = { border: '#30424B', color: '#F5F7F8', status: '✓', statusColor: '#4BC79A' };
+    const mapping = [
+      { csv: 'Business Name', field: 'Business name', ...ok },
+      { csv: 'Category', field: 'Industry', ...ok },
+      { csv: 'Street', field: 'Address', ...ok },
+      { csv: 'Zip', field: 'Postal code', ...ok },
+      { csv: 'Phone #', field: 'Phone', border: '#E8B65D', color: '#F5F7F8', status: '!', statusColor: '#E8B65D' },
+      { csv: 'URL', field: 'Website', ...ok },
+      { csv: 'Owner', field: 'Contact name', ...ok },
+      { csv: 'Yelp Rating', field: "Don't import", border: '#30424B', color: '#71858F', status: '–', statusColor: '#71858F' },
+      { csv: 'Notes', field: 'Choose field', border: '#30424B', color: '#A7B6BD', status: '', statusColor: '#71858F' }
+    ];
+    return {
+      prospects, mapping,
+      nextUp: [
+        { n: '5', name: 'Lee Hwy Barber Co.', meta: 'Barbershop · not visited', dist: '0.2 mi' },
+        { n: '6', name: 'Broad St Auto Spa', meta: 'Auto detailing · no website', dist: '0.4 mi' },
+        { n: '7', name: 'Maple & Vine Salon', meta: 'Salon · demo Fri', dist: '0.7 mi' }
+      ],
+      timeline: [
+        { glyph: 'V', color: '#74E0BC', title: 'Visit · Interested', when: 'Sat 10:15', body: 'Met Dana at the counter. Most leads come by phone; site loses them on mobile.' },
+        { glyph: '→', color: '#E8B65D', title: 'Stage → Qualified', when: 'Sat 10:16', body: 'Budget confirmed in the $4–5k range.' },
+        { glyph: 'E', color: '#8DB8E0', title: 'Email sent', when: 'Thu', body: 'Intro + two local tint-shop examples.' },
+        { glyph: 'C', color: '#A7B6BD', title: 'Call · Owner unavailable', when: 'Nov 17', body: 'Asked for best time; mornings before 11.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
+

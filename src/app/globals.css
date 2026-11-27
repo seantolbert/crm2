@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/*
+ * Fieldwork design tokens — extracted from "Fieldwork Mobile.dc.html" (artboard 1a).
+ * Dark-first; mint is reserved for the one primary action, active state or key metric.
+ */
+:root {
+  --background: #101820;
+  --ground: #0e151b;
+  --card: #18252d;
+  --elevated: #22323b;
+  --divider: #1f2e36;
+  --border: #30424b;
+  --skeleton-dim: #1d2b33;
+
+  --primary: #74e0bc;
+  --primary-hover: #53cda6;
+  --primary-foreground: #0b1a15;
+
+  --foreground: #f5f7f8;
+  --muted-foreground: #a7b6bd;
+  --subtle: #71858f;
+  --map-label: #4a5d67;
+
+  --success: #4bc79a;
+  --warning: #e8b65d;
+  --destructive: #e87878;
+
+  --stage-prospect: #a7b6bd;
+  --stage-contacted: #8db8e0;
+  --stage-qualified: #e8b65d;
+  --stage-demo: #b9a3f0;
+  --stage-proposal: #74e0bc;
+  --stage-won: #4bc79a;
+  --stage-lost: #e87878;
+
+  --scrim: rgba(6, 10, 13, 0.55);
+  --nav-translucent: rgba(16, 24, 32, 0.94);
+
+  --shadow-float: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-fab: 0 10px 30px rgba(116, 224, 188, 0.18), 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-device: 0 30px 80px rgba(0, 0, 0, 0.5);
+
+  --nav-height: 50px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-ground: var(--ground);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-divider: var(--divider);
+  --color-border: var(--border);
+  --color-skeleton-dim: var(--skeleton-dim);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-stage-prospect: var(--stage-prospect);
+  --color-stage-contacted: var(--stage-contacted);
+  --color-stage-qualified: var(--stage-qualified);
+  --color-stage-demo: var(--stage-demo);
+  --color-stage-proposal: var(--stage-proposal);
+  --color-stage-won: var(--stage-won);
+  --color-stage-lost: var(--stage-lost);
+  --color-scrim: var(--scrim);
+
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* radius: sm 8 · md 10 · lg 12 · xl 14 · sheet 20 */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-sheet: 20px;
+
+  --shadow-float: var(--shadow-float);
+  --shadow-sheet: var(--shadow-sheet);
+  --shadow-toast: var(--shadow-toast);
+  --shadow-fab: var(--shadow-fab);
+
+  /* Type scale (1a): size/line-height pairs. */
+  --text-page: 28px;
+  --text-page--line-height: 34px;
+  --text-page--letter-spacing: -0.025em;
+  --text-profile: 26px;
+  --text-profile--line-height: 1.15;
+  --text-profile--letter-spacing: -0.025em;
+  --text-sheet: 19px;
+  --text-sheet--line-height: 1.25;
+  --text-sheet--letter-spacing: -0.015em;
+  --text-section: 17px;
+  --text-section--line-height: 22px;
+  --text-section--letter-spacing: -0.01em;
+  --text-name: 15px;
+  --text-name--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-meta: 12.5px;
+  --text-meta--line-height: 16px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-overline: 11px;
+  --text-overline--line-height: 14px;
+  --text-overline--letter-spacing: 0.08em;
+  --text-tab: 10.5px;
+  --text-tab--line-height: 13px;
+  --text-metric: 24px;
+  --text-metric--line-height: 1.15;
+  --text-metric--letter-spacing: -0.03em;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    background: var(--background);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgba(116, 224, 188, 0.3);
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  /* Inputs keep the designed 14px; iOS focus-zoom is prevented by maximum-scale=1 in the
+     viewport (iOS still allows pinch zoom), see app/layout.tsx. */
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility eyebrow {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+@utility pb-nav {
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 24px);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
