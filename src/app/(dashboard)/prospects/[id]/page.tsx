@@ -42,7 +42,8 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
   if (!b) notFound();
   const tz = settings.timezone;
   const from = typeof search.from === "string" ? search.from : "";
-  const back = BACK[from] ?? BACK.prospects!;
+  const routeId = from.startsWith("route:") ? from.slice(6) : null;
+  const back = routeId && uuid.safeParse(routeId).success ? { label: "Route", href: `/routes/${routeId}` } : (BACK[from] ?? BACK.prospects!);
   const place = [b.address, b.city, b.state].filter(Boolean).join(", ");
 
   return (

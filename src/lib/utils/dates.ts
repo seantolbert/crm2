@@ -118,3 +118,13 @@ export function timelineStamp(date: Date, tz: string, now = new Date()): string 
   }
   return new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", day: "numeric" }).format(date);
 }
+
+/** Title for a YYYY-MM-DD route date: "Today's route", "Tomorrow's route", else "Monday, Nov 23". */
+export function routeTitle(date: string, tz: string, now = new Date()): string {
+  const today = dayKey(now, tz);
+  const [y, m, d] = today.split("-").map(Number) as [number, number, number];
+  const tomorrow = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+  if (date === today) return "Today's route";
+  if (date === tomorrow) return "Tomorrow's route";
+  return longDay(new Date(`${date}T12:00:00Z`), "UTC");
+}

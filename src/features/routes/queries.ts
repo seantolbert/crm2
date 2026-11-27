@@ -143,3 +143,24 @@ async function hydrate(route: { id: string; name: string | null; route_date: str
     remainingSeconds,
   };
 }
+
+export type RouteSummaryRow = { id: string; name: string | null; date: string; status: string; stopCount: number; visitedCount: number };
+
+/** Recent routes for the /routes index, newest first. */
+export async function getRecentRoutes(limit = 14): Promise<RouteSummaryRow[]> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("routes")
+    .select("id, name, route_date, status, route_stops(status)")
+    .order("route_date", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    name: r.name,
+    date: r.route_date,
+    status: r.status,
+    stopCount: r.route_stops.length,
+    visitedCount: r.route_stops.filter((s) => s.status === "visited").length,
+  }));
+}

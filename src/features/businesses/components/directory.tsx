@@ -8,7 +8,7 @@ import { SiteBadge } from "@/components/shared/site-badge";
 import { StagePill } from "@/components/shared/stage-pill";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Chip } from "@/components/ui/chip";
-import type { LatLng } from "@/lib/maps/geo";
+import { useLocation } from "@/lib/hooks/use-location";
 import { miles } from "@/lib/utils/format";
 import {
   lastTouch,
@@ -25,36 +25,6 @@ import {
 } from "../directory";
 
 const PAGE = 150;
-type Geo = { state: "idle" | "asking" | "denied" | "unavailable" } | { state: "ok"; here: LatLng };
-
-/** Current position, asked for only when already granted or when the rep taps "Use my location". */
-function useLocation() {
-  const [geo, setGeo] = useState<Geo>({ state: "idle" });
-  const request = () => {
-    if (!("geolocation" in navigator)) return setGeo({ state: "unavailable" });
-    setGeo({ state: "asking" });
-    navigator.geolocation.getCurrentPosition(
-      (p) => setGeo({ state: "ok", here: { lat: p.coords.latitude, lng: p.coords.longitude } }),
-      (e) => setGeo({ state: e.code === e.PERMISSION_DENIED ? "denied" : "unavailable" }),
-      { enableHighAccuracy: false, maximumAge: 5 * 60_000, timeout: 10_000 },
-    );
-  };
-  useEffect(() => {
-    let cancelled = false;
-    navigator.permissions
-      ?.query({ name: "geolocation" })
-      .then((s) => {
-        if (!cancelled && s.state === "granted") request();
-        if (!cancelled && s.state === "denied") setGeo({ state: "denied" });
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return { geo, request };
-}
-
 function Row({ r, tz }: { r: ReturnType<typeof sortRows>[number]; tz: string }) {
   const meta = [r.industry, streetOf(r.address), r.meters != null ? miles(r.meters) : null].filter(Boolean).join(" · ");
   const next = nextUp(r, tz);

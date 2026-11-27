@@ -8,7 +8,7 @@ import type { RouteStop } from "../queries";
 export function stopMeta(stop: RouteStop, tz: string): string {
   const b = stop.business;
   let detail: string;
-  if (stop.status === "visited") detail = "visited today";
+  if (stop.status === "visited") detail = stop.visitedAt ? `visited ${ago(new Date(stop.visitedAt), tz)}` : "visited";
   else if (b.siteStatus === "no_website") detail = "no website";
   else if (!b.lastInteractionAt) detail = "not visited";
   else if (b.nextTaskTitle && b.nextTaskDueAt) detail = `${b.nextTaskTitle.toLowerCase()} ${relativeDay(new Date(b.nextTaskDueAt), tz)}`;

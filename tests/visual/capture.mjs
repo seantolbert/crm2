@@ -16,7 +16,7 @@ const out = path.join(here, "out");
 const base = process.argv[2] ?? "http://localhost:3100";
 const SCREENS = {
   "1b": { path: "/dashboard" },
-  "1c": { path: "/map" },
+  "1c": { path: "/map?b=0d0d0d0d-0000-4000-8000-0000000000b1" },
   "1d": { path: "/prospects/0d0d0d0d-0000-4000-8000-0000000000b2?from=map" },
   "1e": { path: "/prospects/0d0d0d0d-0000-4000-8000-0000000000b2?from=map&log=1" },
   "1f": { path: "/prospects" },
