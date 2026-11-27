@@ -18,6 +18,7 @@ const SCREENS = {
   "1b": { path: "/dashboard" },
   "1c": { path: "/map" },
   "1d": { path: "/prospects/0d0d0d0d-0000-4000-8000-0000000000b2?from=map" },
+  "1e": { path: "/prospects/0d0d0d0d-0000-4000-8000-0000000000b2?from=map&log=1" },
   "1f": { path: "/prospects" },
   "1g": { path: "/prospects/import" },
   settings: { path: "/settings" },
