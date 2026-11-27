@@ -16,6 +16,8 @@ export type BusinessProfile = {
   address: string | null;
   city: string | null;
   state: string | null;
+  postalCode: string | null;
+  notes: string | null;
   latitude: number | null;
   longitude: number | null;
   googlePlaceId: string | null;
@@ -35,7 +37,7 @@ export type BusinessProfile = {
     openDealCount: number;
     proposalStatus: string | null;
   };
-  contacts: { id: string; name: string; role: string | null; email: string | null; phone: string | null; isPrimary: boolean }[];
+  contacts: { id: string; name: string; role: string | null; email: string | null; phone: string | null; isPrimary: boolean; notes: string | null }[];
   nextTask: TaskItem | null;
   activity: ActivityItem[];
 };
@@ -62,7 +64,7 @@ export const getBusinessProfile = cache(async (id: string): Promise<BusinessProf
     supabase.from("business_pipeline").select("stage, primary_deal_id, open_deal_count").eq("business_id", id).maybeSingle(),
     supabase
       .from("contacts")
-      .select("id, name, role, email, phone, is_primary")
+      .select("id, name, role, email, phone, is_primary, notes")
       .eq("business_id", id)
       .order("is_primary", { ascending: false })
       .order("created_at"),
@@ -106,6 +108,8 @@ export const getBusinessProfile = cache(async (id: string): Promise<BusinessProf
     address: b.address,
     city: b.city,
     state: b.state,
+    postalCode: b.postal_code,
+    notes: b.notes,
     latitude: b.latitude,
     longitude: b.longitude,
     googlePlaceId: b.google_place_id,
@@ -133,7 +137,7 @@ export const getBusinessProfile = cache(async (id: string): Promise<BusinessProf
       openDealCount: pipeline.data?.open_deal_count ?? 0,
       proposalStatus: proposal.data?.status ?? null,
     },
-    contacts: (contacts.data ?? []).map((c) => ({ id: c.id, name: c.name, role: c.role, email: c.email, phone: c.phone, isPrimary: c.is_primary })),
+    contacts: (contacts.data ?? []).map((c) => ({ id: c.id, name: c.name, role: c.role, email: c.email, phone: c.phone, isPrimary: c.is_primary, notes: c.notes })),
     nextTask: task.data ? toTaskItem({ ...task.data, businesses: { name: b.name } }) : null,
     activity,
   };

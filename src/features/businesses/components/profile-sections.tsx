@@ -1,4 +1,5 @@
 import { CircleAlert, Mail, Phone } from "lucide-react";
+import Link from "next/link";
 import { Avatar } from "@/components/shared/avatar";
 import { ScoreRing } from "@/components/shared/score-ring";
 import { Section } from "@/components/shared/section";
@@ -26,14 +27,23 @@ function Issue({ issue }: { issue: WebsiteIssue }) {
 const overline = "text-overline font-semibold tracking-[0.08em] text-subtle uppercase";
 
 /** 1d website assessment card: score ring + verdict, screenshot, problems (3 then "+N more"), recommendations. */
-export function AssessmentCard({ business, tz }: { business: BusinessProfile; tz: string }) {
+export function AssessmentCard({ business, tz, editHref }: { business: BusinessProfile; tz: string; editHref: (kind: string) => string }) {
+  const editLink = (label: string, kind: string) => (
+    <Link href={editHref(kind)} scroll={false} className="text-[13px] text-muted-foreground hover:text-foreground">
+      {label}
+    </Link>
+  );
   const a = business.assessment;
   const scored = a.score != null && (a.status === "draft" || a.status === "completed");
   const meta = [ASSESSMENT_LABEL[a.status], a.assessedAt ? shortDay(new Date(a.assessedAt), tz).replace(/^\w+, /, "") : null].filter(Boolean).join(" · ");
 
   if (!scored) {
     return (
-      <Section title="Website assessment" className="gap-3">
+      <Section
+        title="Website assessment"
+        action={business.website ? editLink("Assess", "assessment") : a.status === "no_website" ? undefined : editLink("Add website", "business")}
+        className="gap-3"
+      >
         <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5">
           <SiteBadge status={a.status} score={a.score} long />
           <p className="flex-1 text-[13px] leading-[1.4] text-muted-foreground">
@@ -53,7 +63,16 @@ export function AssessmentCard({ business, tz }: { business: BusinessProfile; tz
   const domain = business.website?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <Section title="Website assessment" action={<span className="text-label text-subtle">{meta}</span>} className="gap-3">
+    <Section
+      title="Website assessment"
+      action={
+        <span className="flex items-baseline gap-3">
+          <span className="text-label text-subtle">{meta}</span>
+          {editLink("Edit", "assessment")}
+        </span>
+      }
+      className="gap-3"
+    >
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         <div className="flex items-center gap-3.5 p-3.5">
           <ScoreRing score={a.score!} />
@@ -167,17 +186,19 @@ export function SalesCard({ sales }: { sales: BusinessProfile["sales"] }) {
 const iconBtn = "flex size-10 flex-none items-center justify-center rounded-md bg-elevated text-foreground hover:bg-[#2a3c46]";
 
 /** 1d contact card: initials, name, role, email, and mail/call buttons. */
-export function ContactRow({ contact }: { contact: BusinessProfile["contacts"][number] }) {
+export function ContactRow({ contact, editHref }: { contact: BusinessProfile["contacts"][number]; editHref: string }) {
   const tagPrimary = contact.isPrimary && !/decision/i.test(contact.role ?? "");
   const sub = [contact.role, tagPrimary ? "decision-maker" : null].filter(Boolean).join(" · ");
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-3">
-      <Avatar name={contact.name} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-name font-semibold">{contact.name}</span>
-        {sub ? <span className="text-meta text-muted-foreground">{sub}</span> : null}
-        {contact.email ? <span className="truncate text-meta text-subtle">{contact.email}</span> : null}
-      </div>
+      <Link href={editHref} scroll={false} aria-label={`Edit ${contact.name}`} className="flex min-w-0 flex-1 items-center gap-3">
+        <Avatar name={contact.name} />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="truncate text-name font-semibold">{contact.name}</span>
+          {sub ? <span className="text-meta text-muted-foreground">{sub}</span> : null}
+          {contact.email ? <span className="truncate text-meta text-subtle">{contact.email}</span> : null}
+        </span>
+      </Link>
       {contact.email ? (
         <a href={`mailto:${contact.email}`} className={iconBtn} aria-label={`Email ${contact.name}`}>
           <Mail className="size-[17px]" strokeWidth={1.75} aria-hidden />

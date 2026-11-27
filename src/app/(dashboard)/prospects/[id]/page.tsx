@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PriorityBars } from "@/components/shared/priority-bars";
 import { Section } from "@/components/shared/section";
 import { PRIORITY_LABEL } from "@/config/domain";
+import { ProfileEditors } from "@/features/businesses/components/edit-sheets";
 import { AssessmentCard, ContactRow, SalesCard } from "@/features/businesses/components/profile-sections";
 import { QuickActions } from "@/features/businesses/components/quick-actions";
 import { StagePicker } from "@/features/businesses/components/stage-picker";
@@ -46,6 +47,13 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
   const routeId = from.startsWith("route:") ? from.slice(6) : null;
   const back = routeId && uuid.safeParse(routeId).success ? { label: "Route", href: `/routes/${routeId}` } : (BACK[from] ?? BACK.prospects!);
   const place = [b.address, b.city, b.state].filter(Boolean).join(", ");
+  // Editors open via ?edit=…, keeping `from` so Back still works after closing.
+  const editHref = (kind: string) => {
+    const q = new URLSearchParams();
+    if (from) q.set("from", from);
+    q.set("edit", kind);
+    return `/prospects/${b.id}?${q}`;
+  };
 
   return (
     <Screen className="lg:max-w-[640px]">
@@ -53,6 +61,9 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
         <Link href={back.href} className="flex min-h-11 items-center gap-0.5 pr-3 text-[15px] text-muted-foreground hover:text-foreground">
           <ChevronLeft className="size-[22px]" strokeWidth={1.75} aria-hidden />
           {back.label}
+        </Link>
+        <Link href={editHref("business")} scroll={false} className="flex min-h-11 items-center px-2 text-[15px] text-muted-foreground hover:text-foreground">
+          Edit
         </Link>
       </nav>
 
@@ -75,19 +86,27 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
 
         {b.nextTask ? <TaskRow task={b.nextTask} tz={tz} href={`/tasks?edit=${b.nextTask.id}`} /> : null}
 
-        <AssessmentCard business={b} tz={tz} />
+        <AssessmentCard business={b} tz={tz} editHref={editHref} />
 
         <SalesCard sales={b.sales} />
 
-        <Section title="Contacts" className="gap-3">
+        <Section
+          title="Contacts"
+          action={
+            <Link href={editHref("contact")} scroll={false} className="text-[13px] text-muted-foreground hover:text-foreground">
+              Add
+            </Link>
+          }
+          className="gap-3"
+        >
           {b.contacts.length ? (
             <div className="flex flex-col gap-2">
               {b.contacts.map((c) => (
-                <ContactRow key={c.id} contact={c} />
+                <ContactRow key={c.id} contact={c} editHref={editHref(`contact:${c.id}`)} />
               ))}
             </div>
           ) : (
-            <EmptyState icon={Users} title="No contacts yet" body="Add the owner or manager after you meet them." />
+            <EmptyState icon={Users} title="No contacts yet" body="Add the owner or manager after you meet them." action={{ label: "Add contact", href: editHref("contact") }} />
           )}
         </Section>
 
@@ -95,6 +114,7 @@ export default async function BusinessProfilePage(props: PageProps<"/prospects/[
           {b.activity.length ? <Timeline items={b.activity} tz={tz} /> : <p className="text-[13px] text-subtle">Nothing logged yet. Log your first visit above.</p>}
         </Section>
       </div>
+      <ProfileEditors business={b} />
     </Screen>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Screen } from "@/components/layout/screen";
 import { Directory } from "@/features/businesses/components/directory";
+import { NewBusinessButton } from "@/features/businesses/components/edit-sheets";
 import { getDirectory } from "@/features/businesses/queries";
 import { getSettings } from "@/features/settings/queries";
 
@@ -17,6 +18,7 @@ export default async function ProspectsPage() {
             <span className="text-page font-semibold tracking-[-0.025em]">Prospects</span>
             <span className="font-mono text-body font-medium text-subtle tnum">{rows.length.toLocaleString()}</span>
           </h1>
+          <NewBusinessButton defaults={{ city: settings.defaultCity, state: settings.defaultState }} />
         </header>
         <Directory rows={rows} tz={settings.timezone} truncated={truncated} />
       </div>
