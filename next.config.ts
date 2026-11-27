@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // A package-lock.json in the home directory would otherwise be picked as the root.
   turbopack: { root: path.resolve(".") },
+  // CSV import sends up to 2,000 reviewed rows to one server action (~0.5–1 MB).
+  experimental: { serverActions: { bodySizeLimit: "2mb" } },
 };
 
 export default nextConfig;
