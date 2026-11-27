@@ -23,6 +23,7 @@ const BACK: Record<string, { label: string; href: string }> = {
   pipeline: { label: "Pipeline", href: "/pipeline" },
   tasks: { label: "Tasks", href: "/tasks" },
   prospects: { label: "Prospects", href: "/prospects" },
+  clients: { label: "Clients", href: "/clients" },
 };
 
 async function load(id: string) {
